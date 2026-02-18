@@ -229,6 +229,14 @@ textarea.field::placeholder{color:var(--text-muted);font-style:italic;}
   .chk{width:44px;height:44px;border-radius:8px;}
   .chk.on::after{font-size:18px;}
 }
+
+.sticky-footer{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 40px;display:flex;align-items:center;gap:12px;z-index:50;font-size:12px;color:var(--text-dim);}
+.sticky-footer .sf-icon{font-size:16px;flex-shrink:0;}
+.sticky-footer .sf-text{flex:1;line-height:1.5;}
+.sticky-footer .sf-text strong{color:var(--text);font-weight:600;}
+
+
+
 </style>
 </head>
 <body>
@@ -266,9 +274,13 @@ textarea.field::placeholder{color:var(--text-muted);font-style:italic;}
   </div>
 </div>
 
+<div class="sticky-footer">
+  <span class="sf-icon">&#127919;</span>
+  <span class="sf-text"><strong>Reminder:</strong> The archetype (Expert, Competent, Developing, Avoidant) is set by protection %. It pre-fills expected behaviors — then you adjust based on what you actually observe. Gaps between expected and observed drive training recommendations.</span>
+</div>
 <div class="toast" id="toast"></div>
-
 <script>
+  
 // ══════════════════════════════════════════════
 // CONSTANTS
 // ══════════════════════════════════════════════

@@ -76,7 +76,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .completion-pip.filled{background:var(--accent);}
 
 /* ── CONTENT AREA ── */
-.content-area{padding:20px 40px 60px;}
+.content-area{padding:20px 40px 80px;}
 .milestone-header{display:flex;align-items:center;gap:12px;}
 .milestone-header .number{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0;}
 .milestone-header h2{font-size:18px;font-weight:700;letter-spacing:-0.3px;}
@@ -158,6 +158,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   .bullet-matrix th.col-index,.bullet-matrix td.td-index{display:none;}
   .bullet-matrix th.col-tier,.bullet-matrix td.td-check{width:44px;padding:6px 2px;}
 }
+
+}
+.sticky-footer{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 40px;display:flex;align-items:center;gap:12px;z-index:50;font-size:12px;color:var(--text-dim);}
+.sticky-footer .sf-icon{font-size:16px;flex-shrink:0;}
+.sticky-footer .sf-text{flex:1;line-height:1.5;}
+.sticky-footer .sf-text strong{color:var(--text);font-weight:600;}
+
+
+
 </style>
 </head>
 <body>
@@ -204,6 +213,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   </div>
 </div>
 
+<div class="sticky-footer">
+  <span class="sf-icon">&#128161;</span>
+  <span class="sf-text">Each row is a behavior. The checkmarks show what we <strong>expect</strong> from each archetype. Define what good looks like here, then use <a href="assess.html" style="color:var(--accent);text-decoration:none;">Individual Assessments</a> to measure what's actually happening.</span>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -330,10 +343,44 @@ function selectMilestone(id) {
 // ══════════════════════════════════════════════
 function renderContent() {
   const el = document.getElementById('content');
+ 
   if (!activeMs) {
-    el.innerHTML = '<div class="empty-state"><div class="icon">&#9679;</div><h3>Select a Milestone</h3><p>Click any milestone above to configure the behavioral checkpoints for each archetype tier.</p></div>';
+    el.innerHTML = `<div style="max-width:720px;">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:14px;">How This Page Works</h3>
+      <p style="font-size:13px;color:var(--text-dim);line-height:1.8;margin-bottom:16px;">Every furniture sale follows a pattern. From the moment a customer walks in to the day their furniture is delivered, there are <strong style="color:var(--text);">7 key moments</strong> — we call them milestones. Each milestone is a point in the conversation where a great salesperson does something specific that an average one skips.</p>
+      <p style="font-size:13px;color:var(--text-dim);line-height:1.8;margin-bottom:16px;">At each milestone, we track three things:</p>
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:180px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);">
+          <div style="font-size:13px;margin-bottom:4px;">&#128065; <strong>Intel Gathered</strong></div>
+          <div style="font-size:11px;color:var(--text-dim);line-height:1.6;">What did the salesperson pick up on? Did they notice the customer's lifestyle, needs, concerns?</div>
+        </div>
+        <div style="flex:1;min-width:180px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);">
+          <div style="font-size:13px;margin-bottom:4px;">&#128172; <strong>Interaction</strong></div>
+          <div style="font-size:11px;color:var(--text-dim);line-height:1.6;">What did they say or do? Did they bring up protection naturally, handle objections, ask the right questions?</div>
+        </div>
+        <div style="flex:1;min-width:180px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);">
+          <div style="font-size:13px;margin-bottom:4px;">&#9888; <strong>Watch For</strong></div>
+          <div style="font-size:11px;color:var(--text-dim);line-height:1.6;">Bad habits. Things like skipping the protection conversation, talking down the plan, or rushing past objections.</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text-dim);line-height:1.8;margin-bottom:16px;">Not every salesperson is at the same level. We use <strong style="color:var(--text);">4 archetypes</strong> based on their protection plan attachment rate — the percentage of sales that include a protection plan:</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+        <div style="padding:10px 12px;background:var(--tier1-bg);border:1px solid var(--tier1-border);border-radius:var(--radius);"><strong style="color:var(--tier1);font-size:12px;">Expert (≥12%)</strong><div style="font-size:11px;color:var(--text-dim);margin-top:2px;">Does it right almost every time. The role model.</div></div>
+        <div style="padding:10px 12px;background:var(--tier2-bg);border:1px solid var(--tier2-border);border-radius:var(--radius);"><strong style="color:var(--tier2);font-size:12px;">Competent (≥10%)</strong><div style="font-size:11px;color:var(--text-dim);margin-top:2px;">Knows the process, sometimes skips steps.</div></div>
+        <div style="padding:10px 12px;background:var(--tier3-bg);border:1px solid var(--tier3-border);border-radius:var(--radius);"><strong style="color:var(--tier3);font-size:12px;">Developing (≥7%)</strong><div style="font-size:11px;color:var(--text-dim);margin-top:2px;">Has the basics, hasn't built the habits yet.</div></div>
+        <div style="padding:10px 12px;background:var(--tier4-bg);border:1px solid var(--tier4-border);border-radius:var(--radius);"><strong style="color:var(--tier4);font-size:12px;">Avoidant (<7%)</strong><div style="font-size:11px;color:var(--text-dim);margin-top:2px;">Rarely brings it up. Coaching starts with mindset.</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-dim);line-height:1.8;margin-bottom:20px;">The checkmarks in each row show which behaviors we <em>expect</em> from each archetype. An Expert should demonstrate all 5 behaviors. An Avoidant might demonstrate none. This is the benchmark — the standard you're measuring against when you observe someone on the floor.</p>
+      <div style="text-align:center;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);">
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px;">&#128073; Click a milestone above to start</div>
+        <div style="font-size:12px;color:var(--text-dim);">Define the specific behaviors you want to see at each step of the sale.</div>
+      </div>
+    </div>`;
     return;
-  }
+}
+
+
+
   const m = MS.find(x => x.id === activeMs);
   const prev = activeMs > 1 ? `<button class="btn btn-sm" onclick="selectMilestone(${activeMs-1})">&larr; Prev</button>` : '';
   const next = activeMs < MS.length ? `<button class="btn btn-sm" onclick="selectMilestone(${activeMs+1})">Next &rarr;</button>` : '';
