@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAP TrainingIQ — Protection Plan Sales Performance Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-raised: #22262f;
+  --surface-hover: #2a2e3a;
+  --border: #2e3340;
+  --border-light: #3a3f4d;
+  --text: #e8eaf0;
+  --text-dim: #8b90a0;
+  --text-muted: #5a5f70;
+  --tier1: #22c55e; --tier1-bg: rgba(34,197,94,0.08); --tier1-border: rgba(34,197,94,0.25);
+  --tier2: #3b82f6; --tier2-bg: rgba(59,130,246,0.08); --tier2-border: rgba(59,130,246,0.25);
+  --tier3: #f59e0b; --tier3-bg: rgba(245,158,11,0.08); --tier3-border: rgba(245,158,11,0.25);
+  --tier4: #ef4444; --tier4-bg: rgba(239,68,68,0.08); --tier4-border: rgba(239,68,68,0.25);
+  --accent: #818cf8; --accent-bg: rgba(129,140,248,0.08); --accent-border: rgba(129,140,248,0.25);
+  --radius: 8px; --radius-lg: 12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{height:6px;width:6px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+.header{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.header-left h1{font-size:20px;font-weight:700;letter-spacing:-0.5px;}
+.header-left p{font-size:12px;color:var(--text-dim);margin-top:2px;}
+.nav-bar{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 40px;}
+.nav-link{padding:12px 24px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;text-decoration:none;}.nav-link:hover{color:var(--text-dim);}.nav-link.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+.page{max-width:960px;margin:0 auto;padding:40px 40px 80px;}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:48px 0 40px;}
+.hero-brand{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:10px;}
+.hero h2{font-size:32px;font-weight:700;letter-spacing:-0.8px;line-height:1.25;margin-bottom:14px;}
+.hero h2 .em{color:var(--accent);}
+.hero-sub{font-size:14px;color:var(--text-dim);line-height:1.7;max-width:600px;margin:0 auto;}
+
+/* ── NAV CARDS ── */
+.nav-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0;}
+.nav-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;text-decoration:none;color:var(--text);transition:all 0.2s;position:relative;overflow:hidden;}
+.nav-card:hover{border-color:var(--border-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+.nav-card-icon{font-size:28px;margin-bottom:14px;display:block;}
+.nav-card h3{font-size:15px;font-weight:700;margin-bottom:6px;}
+.nav-card p{font-size:12px;color:var(--text-dim);line-height:1.6;}
+.nav-card .step-num{position:absolute;top:16px;right:18px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--text-muted);background:var(--surface-raised);border:1px solid var(--border);border-radius:20px;padding:2px 10px;}
+.nav-card.c1:hover{border-color:var(--accent-border);background:var(--accent-bg);}
+.nav-card.c2:hover{border-color:var(--tier2-border);background:var(--tier2-bg);}
+.nav-card.c3:hover{border-color:var(--tier1-border);background:var(--tier1-bg);}
+
+/* ── WORKFLOW ── */
+.section-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.workflow{margin-bottom:40px;}
+.flow-steps{display:flex;flex-direction:column;gap:0;}
+.flow-step{display:grid;grid-template-columns:48px 1fr;gap:16px;position:relative;}
+.flow-line{display:flex;flex-direction:column;align-items:center;}
+.flow-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;z-index:1;}
+.flow-connector{width:2px;flex:1;background:var(--border);min-height:16px;}
+.flow-step:last-child .flow-connector{display:none;}
+.flow-step.s1 .flow-dot{border-color:var(--accent);color:var(--accent);}
+.flow-step.s2 .flow-dot{border-color:var(--tier2);color:var(--tier2);}
+.flow-step.s3 .flow-dot{border-color:var(--tier3);color:var(--tier3);}
+.flow-step.s4 .flow-dot{border-color:var(--tier1);color:var(--tier1);}
+.flow-step.s5 .flow-dot{border-color:var(--tier4);color:var(--tier4);}
+.flow-content{padding:4px 0 24px;}
+.flow-content h4{font-size:13px;font-weight:600;margin-bottom:4px;}
+.flow-content p{font-size:12px;color:var(--text-dim);line-height:1.6;}
+
+/* ── TIERS TABLE ── */
+.tiers-section{margin-bottom:40px;}
+.tiers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.tier-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 16px;text-align:center;}
+.tier-card .tier-pct{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;margin-bottom:4px;}
+.tier-card .tier-name{font-size:12px;font-weight:600;margin-bottom:2px;}
+.tier-card .tier-sub{font-size:11px;color:var(--text-muted);}
+.tier-card.t1 .tier-pct,.tier-card.t1 .tier-name{color:var(--tier1);}
+.tier-card.t2 .tier-pct,.tier-card.t2 .tier-name{color:var(--tier2);}
+.tier-card.t3 .tier-pct,.tier-card.t3 .tier-name{color:var(--tier3);}
+.tier-card.t4 .tier-pct,.tier-card.t4 .tier-name{color:var(--tier4);}
+
+/* ── MILESTONES ── */
+.milestones-section{margin-bottom:40px;}
+.ms-list{display:flex;flex-wrap:wrap;gap:8px;}
+.ms-pill{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:12px;font-weight:500;color:var(--text-dim);flex:1;min-width:200px;}
+.ms-pill .ms-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+
+/* ── COMING SOON ── */
+.coming-soon{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:40px;}
+.coming-soon h3{font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.coming-soon h3 .badge{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;padding:3px 8px;border-radius:4px;background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-border);}
+.coming-soon p{font-size:12px;color:var(--text-dim);line-height:1.7;}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding-top:20px;border-top:1px solid var(--border);font-size:11px;color:var(--text-muted);}
+
+@media(max-width:900px){
+  .header,.nav-bar{padding-left:16px;padding-right:16px;}
+  .page{padding:24px 16px 60px;}
+  .nav-cards{grid-template-columns:1fr;}
+  .tiers-grid{grid-template-columns:repeat(2,1fr);}
+  .hero h2{font-size:24px;}
+}
+@media(max-width:600px){
+  .tiers-grid{grid-template-columns:1fr 1fr;}
+  .ms-pill{min-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>RAP TrainingIQ</h1>
+    <p>Protection Plan Sales Performance Map</p>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <a class="nav-link active" href="index.html">Home</a>
+  <a class="nav-link" href="reference.html">Reference Model</a>
+  <a class="nav-link" href="assess.html">Individual Assessments</a>
+  <a class="nav-link" href="library.html">Training Library</a>
+</div>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-brand">Risk Assurance Partners</div>
+    <h2>Map the sale. Measure the seller.<br><span class="em">Close the training gap.</span></h2>
+    <div class="hero-sub">RAP TrainingIQ breaks the furniture protection plan sales interaction into 7 observable milestones, classifies each associate by performance tier, identifies specific skill gaps, and prescribes targeted training — automatically.</div>
+  </div>
+
+  <!-- NAV CARDS -->
+  <div class="nav-cards">
+    <a class="nav-card c1" href="reference.html">
+      <span class="step-num">Step 1</span>
+      <span class="nav-card-icon">&#127919;</span>
+      <h3>Reference Model</h3>
+      <p>Define what good looks like. 7 milestones &times; 3 observation categories &times; 5 behaviors = 105 discrete checkpoints mapped across all 4 performance tiers.</p>
+    </a>
+    <a class="nav-card c2" href="assess.html">
+      <span class="step-num">Step 2</span>
+      <span class="nav-card-icon">&#128203;</span>
+      <h3>Individual Assessments</h3>
+      <p>Observe and score. Protection % auto-classifies the associate, then managers adjust based on what they actually see. Gaps and anti-patterns surface automatically.</p>
+    </a>
+    <a class="nav-card c3" href="library.html">
+      <span class="step-num">Step 3</span>
+      <span class="nav-card-icon">&#127891;</span>
+      <h3>Training Library</h3>
+      <p>Close the gap. Materials indexed by level, skill, and sub-skill are matched to each associate's specific gaps and auto-assigned to the right people.</p>
+    </a>
+  </div>
+
+  <!-- WORKFLOW -->
+  <div class="workflow">
+    <div class="section-title">How It Works</div>
+    <div class="flow-steps">
+      <div class="flow-step s1">
+        <div class="flow-line"><div class="flow-dot">1</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <h4>Build the Reference Model</h4>
+          <p>Define observable behaviors for each milestone of the sales interaction. Each behavior is mapped to 4 performance tiers — Expert, Competent, Developing, and Avoidant — so the system knows what to expect at every level.</p>
+        </div>
+      </div>
+      <div class="flow-step s2">
+        <div class="flow-line"><div class="flow-dot">2</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <h4>Add Associates &amp; Auto-Classify</h4>
+          <p>Enter a sales associate's protection plan attachment rate. The system auto-assigns a performance tier based on thresholds (&#8805;12% Expert, &#8805;10% Competent, &#8805;7% Developing, &lt;7% Avoidant) and pre-populates expected behaviors.</p>
+        </div>
+      </div>
+      <div class="flow-step s3">
+        <div class="flow-line"><div class="flow-dot">3</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <h4>Observe &amp; Assess</h4>
+          <p>Walk the floor and watch the interaction. Check off behaviors actually demonstrated, flag anti-patterns observed. The system derives the associate's true tier per milestone and calculates gaps between expected and observed performance.</p>
+        </div>
+      </div>
+      <div class="flow-step s4">
+        <div class="flow-line"><div class="flow-dot">4</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <h4>Prescribe Training</h4>
+          <p>Training materials in the library are indexed to levels, skills, and sub-skills. When gaps are identified, matching materials surface automatically. Assign individually or auto-assign to every associate whose tier matches the material's index.</p>
+        </div>
+      </div>
+      <div class="flow-step s5">
+        <div class="flow-line"><div class="flow-dot">5</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <h4>Reassess &amp; Track Progress</h4>
+          <p>After training, reassess to measure improvement. The timeline shows tier progression per milestone over time. Repeat the cycle to continuously close gaps and drive attachment rates up.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIER THRESHOLDS -->
+  <div class="tiers-section">
+    <div class="section-title">Performance Tiers</div>
+    <div class="tiers-grid">
+      <div class="tier-card t1">
+        <div class="tier-pct">&ge;12%</div>
+        <div class="tier-name">Expert</div>
+        <div class="tier-sub">Albert</div>
+      </div>
+      <div class="tier-card t2">
+        <div class="tier-pct">&ge;10%</div>
+        <div class="tier-name">Competent</div>
+        <div class="tier-sub">Solid performer</div>
+      </div>
+      <div class="tier-card t3">
+        <div class="tier-pct">&ge;7%</div>
+        <div class="tier-name">Developing</div>
+        <div class="tier-sub">Needs coaching</div>
+      </div>
+      <div class="tier-card t4">
+        <div class="tier-pct">&lt;7%</div>
+        <div class="tier-name">Avoidant</div>
+        <div class="tier-sub">Andrea</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILESTONES -->
+  <div class="milestones-section">
+    <div class="section-title">The 7 Sales Milestones</div>
+    <div class="ms-list">
+      <div class="ms-pill"><div class="ms-num">1</div>Greeting &amp; Rapport</div>
+      <div class="ms-pill"><div class="ms-num">2</div>Discovery &amp; Lifestyle</div>
+      <div class="ms-pill"><div class="ms-num">3</div>Product Experience</div>
+      <div class="ms-pill"><div class="ms-num">4</div>Protection Discussion</div>
+      <div class="ms-pill"><div class="ms-num">5</div>Objection Handling</div>
+      <div class="ms-pill"><div class="ms-num">6</div>Close</div>
+      <div class="ms-pill"><div class="ms-num">7</div>Delivery &amp; Follow-Up</div>
+    </div>
+  </div>
+
+  <!-- COMING SOON -->
+  <div class="coming-soon">
+    <h3>AI Training Assistant <span class="badge">Coming Soon</span></h3>
+    <p>An AI-powered coaching layer that analyzes each associate's gap pattern and recommends the optimal training sequence — guiding both managers and associates on exactly what to work on next, in what order, and why. Personalized development plans generated automatically from assessment data.</p>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Risk Assurance Partners &mdash; RAP TrainingIQ
+  </div>
+
+</div>
+</body>
+</html>

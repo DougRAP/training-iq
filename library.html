@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Library — Protection Plan Sales Performance Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-raised: #22262f;
+  --surface-hover: #2a2e3a;
+  --border: #2e3340;
+  --border-light: #3a3f4d;
+  --text: #e8eaf0;
+  --text-dim: #8b90a0;
+  --text-muted: #5a5f70;
+  --tier1: #22c55e; --tier1-bg: rgba(34,197,94,0.08); --tier1-border: rgba(34,197,94,0.25);
+  --tier2: #3b82f6; --tier2-bg: rgba(59,130,246,0.08); --tier2-border: rgba(59,130,246,0.25);
+  --tier3: #f59e0b; --tier3-bg: rgba(245,158,11,0.08); --tier3-border: rgba(245,158,11,0.25);
+  --tier4: #ef4444; --tier4-bg: rgba(239,68,68,0.08); --tier4-border: rgba(239,68,68,0.25);
+  --accent: #818cf8; --accent-bg: rgba(129,140,248,0.08); --accent-border: rgba(129,140,248,0.25);
+  --radius: 8px; --radius-lg: 12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{height:6px;width:6px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.header{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.header-left h1{font-size:20px;font-weight:700;letter-spacing:-0.5px;}
+.header-left p{font-size:12px;color:var(--text-dim);margin-top:2px;}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:7px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.btn:hover{background:var(--surface-hover);border-color:var(--border-light);}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;}.btn-accent:hover{opacity:0.85;}
+.btn-sm{padding:5px 10px;font-size:12px;}
+.btn-danger{border-color:var(--tier4-border);color:var(--tier4);}.btn-danger:hover{background:var(--tier4-bg);}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-dim);padding:5px 8px;}.btn-ghost:hover{color:var(--text);background:var(--surface-hover);}
+.nav-bar{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 40px;}
+.nav-link{padding:12px 24px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;text-decoration:none;}.nav-link:hover{color:var(--text-dim);}.nav-link.active{color:var(--accent);border-bottom-color:var(--accent);}
+.section-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.form-input{font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);}.form-input:focus{outline:none;border-color:var(--accent);}.form-input::placeholder{color:var(--text-muted);}
+.lib-layout{display:grid;grid-template-columns:260px 1fr;gap:0;min-height:calc(100vh - 110px);}
+.lib-sidebar{border-right:1px solid var(--border);padding:20px;overflow-y:auto;}
+.lib-sidebar h3{font-size:14px;font-weight:600;margin-bottom:14px;color:var(--text-dim);}
+.lib-main{padding:20px;overflow-y:auto;}
+.filter-group{margin-bottom:18px;}
+.filter-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.filter-pill{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;padding:5px 10px;border-radius:20px;border:1px solid var(--border);background:var(--surface-raised);color:var(--text-dim);cursor:pointer;transition:all 0.15s;}.filter-pill:hover{border-color:var(--border-light);color:var(--text);}.filter-pill.active{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent);}
+.filter-pill.pill-mono{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 8px;}
+.lib-milestone-section{margin-bottom:28px;}
+.lib-milestone-title{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.lib-milestone-title .ms-num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+.lib-milestone-title h3{font-size:15px;font-weight:600;}
+.lib-milestone-title .count{font-size:11px;color:var(--text-muted);margin-left:auto;}
+.tier-gap-group{margin-bottom:16px;margin-left:16px;}
+.tier-gap-label{font-size:11px;font-weight:600;color:var(--text-dim);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.tier-gap-label .arrow{color:var(--tier1);font-size:14px;}
+.mat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:8px;transition:border-color 0.15s;}.mat-card:hover{border-color:var(--border-light);}
+.mat-card-top{display:flex;align-items:flex-start;gap:10px;}
+.mat-badges{display:flex;flex-direction:column;gap:4px;flex-shrink:0;margin-top:2px;}
+.mat-type-badge{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;padding:3px 8px;border-radius:4px;flex-shrink:0;}
+.mat-type-badge.t-podcast{background:rgba(168,85,247,0.12);color:#a855f7;border:1px solid rgba(168,85,247,0.25);}
+.mat-type-badge.t-pdf{background:rgba(59,130,246,0.12);color:#3b82f6;border:1px solid rgba(59,130,246,0.25);}
+.mat-type-badge.t-quiz{background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);}
+.mat-type-badge.t-incentive{background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.25);}
+.mat-type-badge.t-video{background:rgba(236,72,153,0.12);color:#ec4899;border:1px solid rgba(236,72,153,0.25);}
+.mat-bullet-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;padding:2px 6px;border-radius:3px;background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-border);}
+.mat-tags-wrap{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+.mat-level-tag{font-size:9px;font-weight:600;padding:2px 6px;border-radius:3px;}
+.mat-level-tag.l1{background:var(--tier1-bg);color:var(--tier1);border:1px solid var(--tier1-border);}
+.mat-level-tag.l2{background:var(--tier2-bg);color:var(--tier2);border:1px solid var(--tier2-border);}
+.mat-level-tag.l3{background:var(--tier3-bg);color:var(--tier3);border:1px solid var(--tier3-border);}
+.mat-level-tag.l4{background:var(--tier4-bg);color:var(--tier4);border:1px solid var(--tier4-border);}
+.mat-skill-tag{font-size:9px;font-weight:500;padding:2px 6px;border-radius:3px;background:var(--surface-raised);color:var(--text-dim);border:1px solid var(--border);}
+.index-section{margin-top:8px;}
+.index-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:6px;margin-top:10px;}
+.index-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+.index-chk{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim);cursor:pointer;white-space:nowrap;}
+.index-chk:hover{color:var(--text);}
+.index-chk input[type="checkbox"]{accent-color:var(--accent);margin:0;}
+.sub-skills-area{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-raised);padding:10px;margin-top:6px;max-height:240px;overflow-y:auto;}
+.sub-skills-ms-title{font-size:11px;font-weight:600;color:var(--text-dim);margin-bottom:4px;margin-top:8px;}
+.sub-skills-ms-title:first-child{margin-top:0;}
+.sub-skills-card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin:6px 0 3px 4px;}
+.sub-skill-item{display:flex;align-items:center;gap:6px;padding:2px 0 2px 8px;font-size:11px;color:var(--text-dim);cursor:pointer;}
+.sub-skill-item:hover{color:var(--text);}
+.sub-skill-item input[type="checkbox"]{accent-color:var(--accent);margin:0;}
+.mat-card-info{flex:1;min-width:0;}
+.mat-card-info .mat-title{font-size:13px;font-weight:600;margin-bottom:3px;}
+.mat-card-info .mat-desc{font-size:12px;color:var(--text-dim);line-height:1.5;}
+.mat-card-info .mat-url{font-size:11px;color:var(--accent);margin-top:4px;word-break:break-all;}
+.mat-card-actions{display:flex;gap:6px;align-items:flex-start;flex-shrink:0;}
+.mat-placeholder{opacity:0.5;border-style:dashed;}.mat-placeholder .mat-type-badge{opacity:0.6;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal{background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg);width:100%;max-width:480px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+.modal-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}.modal-header h3{font-size:16px;font-weight:600;}
+.modal-body{padding:20px;}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;}
+.person-option{padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;cursor:pointer;transition:all 0.15s;display:flex;justify-content:space-between;align-items:center;}.person-option:hover{border-color:var(--border-light);background:var(--surface-hover);}.person-option.selected{border-color:var(--accent-border);background:var(--accent-bg);}
+.person-option .po-name{font-size:13px;font-weight:500;}.person-option .po-store{font-size:11px;color:var(--text-muted);}
+.assign-log-entry{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface-raised);border-radius:var(--radius);margin-bottom:6px;font-size:12px;}
+.assign-log-entry .al-person{font-weight:500;flex-shrink:0;}.assign-log-entry .al-date{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:11px;flex-shrink:0;}.assign-log-entry .al-material{flex:1;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}.status-dot.sent{background:var(--tier3);}.status-dot.viewed{background:var(--tier1);}.status-dot.pending{background:var(--border);}
+.add-mat-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:24px;}.add-mat-form h4{font-size:14px;font-weight:600;margin-bottom:14px;}
+.form-row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;}.form-row .form-input{flex:1;min-width:120px;}
+.form-row select{font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);min-width:140px;}.form-row select:focus{outline:none;border-color:var(--accent);}.form-row select:disabled{opacity:0.4;cursor:not-allowed;}
+.form-row select optgroup{font-weight:600;color:var(--text-dim);font-style:normal;}
+.ref-notice{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--tier3-bg);border:1px solid var(--tier3-border);border-radius:var(--radius);margin-bottom:16px;font-size:12px;color:var(--tier3);}.ref-notice .icon{font-size:16px;}
+.empty-state{text-align:center;padding:60px 40px;color:var(--text-dim);}.empty-state .icon{font-size:40px;margin-bottom:12px;opacity:0.4;}.empty-state h3{font-size:16px;font-weight:600;margin-bottom:6px;color:var(--text);}.empty-state p{font-size:13px;max-width:480px;margin:0 auto;line-height:1.6;}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface-raised);border:1px solid var(--border-light);padding:10px 18px;border-radius:var(--radius);font-size:13px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,0.4);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:100;}.toast.show{transform:translateY(0);opacity:1;}
+#importInput,#refModelInput{display:none;}
+@media(max-width:900px){.lib-layout{grid-template-columns:1fr;}.header,.nav-bar{padding-left:16px;padding-right:16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <h1>Protection Plan Sales Performance Map</h1>
+    <p>Training Library &mdash; Materials, Assignments &amp; Tracking</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="loadRefModel()">Load Ref Model</button>
+    <button class="btn" onclick="importData()">Import</button>
+    <button class="btn btn-accent" onclick="exportData()">Export</button>
+    <input type="file" id="importInput" accept=".json" onchange="handleImport(event)">
+    <input type="file" id="refModelInput" accept=".json" onchange="handleRefModelLoad(event)">
+    <input type="file" id="matFileInput" onchange="handleMatFileUpload(event)">
+    
+  </div>
+</div>
+<div class="nav-bar">
+  <a class="nav-link" href="reference.html">Reference Model</a>
+  <a class="nav-link" href="assess.html">Individual Assessments</a>
+  <a class="nav-link active" href="library.html">Training Library</a>
+</div>
+<div class="lib-layout">
+  <div class="lib-sidebar" id="libSidebar"></div>
+  <div class="lib-main" id="libMain"></div>
+</div>
+<div id="modalContainer"></div>
+<div class="toast" id="toast"></div>
+<script>
+const MS=[{id:1,name:"Greeting & Rapport"},{id:2,name:"Discovery & Lifestyle"},{id:3,name:"Product Experience"},{id:4,name:"Protection Discussion"},{id:5,name:"Objection Handling"},{id:6,name:"Close"},{id:7,name:"Delivery & Follow-Up"}];
+const MAT_TYPES=[{id:'podcast',label:'Podcast',cls:'t-podcast'},{id:'pdf',label:'PDF',cls:'t-pdf'},{id:'video',label:'Video',cls:'t-video'},{id:'quiz',label:'Quiz',cls:'t-quiz'},{id:'incentive',label:'Incentive',cls:'t-incentive'}];
+const TIERS=[{id:1,name:"Expert"},{id:2,name:"Competent"},{id:3,name:"Developing"},{id:4,name:"Avoidant"}];
+const CARD_TYPES=[{key:"intel",label:"Intel Gathered"},{key:"interaction",label:"Interaction / Dialogue"},{key:"watchFor",label:"Watch For"}];
+
+let refData={};
+let library=[];
+let people=[];
+let libFilterType='all';
+let libFilterLevel='all';
+let libFilterSkill='all';
+let libFilterSub='all';
+let pendingLevels=[];
+let pendingSkills=[];
+let pendingSubSkills=[];
+
+function refHasContent(){return MS.some(m=>CARD_TYPES.some(ct=>refData[m.id]?.[ct.key]?.some(b=>b.text?.trim())));}
+function getBulletsForMilestone(msId){const r=[];CARD_TYPES.forEach(ct=>{(refData[msId]?.[ct.key]||[]).forEach(b=>{r.push({id:b.id,text:b.text||'',cardKey:ct.key,cardLabel:ct.label});});});return r;}
+function truncate(s,len){if(!s)return'';return s.length>len?s.slice(0,len)+'…':s;}
+function bulletLabel(bid){
+  // "M1-INTEL-1" → "Intel Gathered #1"
+  const m=bid.match(/^M(\d+)-(INTEL|INTER|WATCH)-(\d+)$/);
+  if(!m)return bid;
+  const labels={INTEL:'Intel Gathered',INTER:'Interaction / Dialogue',WATCH:'Watch For'};
+  return `${labels[m[2]]} #${m[3]}`;
+}
+function bulletFullLabel(bid){
+  const m=bid.match(/^M(\d+)-(INTEL|INTER|WATCH)-(\d+)$/);
+  if(!m)return bid;
+  const ms=MS.find(x=>x.id===parseInt(m[1]));
+  const labels={INTEL:'Intel Gathered',INTER:'Interaction / Dialogue',WATCH:'Watch For'};
+  return `${ms?ms.name:''} — ${labels[m[2]]} #${m[3]}`;
+}
+
+// ═══ PENDING INDEX TOGGLES ═══
+function togglePendingLevel(id){const i=pendingLevels.indexOf(id);if(i>=0)pendingLevels.splice(i,1);else pendingLevels.push(id);renderIndexForm();}
+function togglePendingSkill(id){const i=pendingSkills.indexOf(id);if(i>=0){pendingSkills.splice(i,1);pendingSubSkills=pendingSubSkills.filter(s=>!s.startsWith('M'+id+'-'));}else pendingSkills.push(id);renderIndexForm();}
+function togglePendingSub(id){const i=pendingSubSkills.indexOf(id);if(i>=0)pendingSubSkills.splice(i,1);else pendingSubSkills.push(id);renderIndexForm();}
+
+function renderIndexForm(){
+  // Levels
+  const lvlEl=document.getElementById('indexLevels');
+  if(lvlEl){lvlEl.innerHTML=TIERS.map(t=>`<label class="index-chk"><input type="checkbox" ${pendingLevels.includes(t.id)?'checked':''} onchange="togglePendingLevel(${t.id})"> ${t.name}</label>`).join('');}
+  // Skills
+  const skEl=document.getElementById('indexSkills');
+  if(skEl){skEl.innerHTML=MS.map(m=>`<label class="index-chk"><input type="checkbox" ${pendingSkills.includes(m.id)?'checked':''} onchange="togglePendingSkill(${m.id})"> ${m.id}. ${m.name}</label>`).join('');}
+  // Sub-Skills
+  const subEl=document.getElementById('indexSubSkills');
+  if(!subEl)return;
+  if(pendingSkills.length===0){
+    subEl.innerHTML='<div style="font-size:11px;color:var(--text-muted);padding:4px;">Select a Skill above to see Sub-Skills</div>';
+    return;
+  }
+ 
+ 
+
+
+  const cardKeyMap={intel:'INTEL',interaction:'INTER',watchFor:'WATCH'};
+  let h='<div class="sub-skills-area">';
+  pendingSkills.sort((a,b)=>a-b).forEach(msId=>{
+    const ms=MS.find(x=>x.id===msId);
+    
+
+    h+=`<div class="sub-skills-ms-title">${ms.id}. ${ms.name}</div>`;
+    h+=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">`;
+    CARD_TYPES.forEach(ct=>{
+      const bullets=refData[msId]?.[ct.key]||[];
+      const tag=cardKeyMap[ct.key];
+      const items=bullets.length>0?bullets:Array.from({length:5},(_,i)=>({id:`M${msId}-${tag}-${i+1}`,text:''}));
+      h+=`<div><div class="sub-skills-card-label">${ct.label}</div>`;
+      items.forEach(b=>{
+        const num=b.id.split('-').pop();
+        h+=`<label class="sub-skill-item"><input type="checkbox" ${pendingSubSkills.includes(b.id)?'checked':''} onchange="togglePendingSub('${b.id}')"> <strong>#${num}</strong> — ${truncate(b.text,55)||'(not yet defined)'}</label>`;
+      });
+      h+=`</div>`;
+    });
+    h+=`</div>`;
+
+  });
+  h+='</div>';
+
+
+  subEl.innerHTML=h;
+}
+
+function init(){
+  renderLibrary();
+}
+
+// ═══ LOAD REFERENCE MODEL ═══
+function loadRefModel(){document.getElementById('refModelInput').click();}
+function handleRefModelLoad(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const d=JSON.parse(e.target.result);
+      if(d.refData){refData=d.refData;renderLibrary();showToast('Reference model loaded');}
+      else{showToast('No reference data found in file');}
+    }catch(err){showToast('Load failed — invalid file');}
+  };reader.readAsText(file);event.target.value='';
+}
+
+// ═══ RENDER LIBRARY ═══
+function renderLibrary(){renderLibSidebar();renderLibMain();}
+
+function renderLibSidebar(){
+  const sb=document.getElementById('libSidebar');
+  const typeCounts={all:library.length};MAT_TYPES.forEach(t=>typeCounts[t.id]=library.filter(m=>m.type===t.id).length);
+  const levelCounts={};TIERS.forEach(t=>levelCounts[t.id]=library.filter(m=>(m.levels||[]).includes(t.id)).length);
+  const skillCounts={};MS.forEach(m=>skillCounts[m.id]=library.filter(x=>(x.skills||[]).includes(m.id)||(x.subSkills||[]).some(s=>s.startsWith('M'+m.id+'-'))).length);
+  let h=`<h3>Filters</h3>
+    <div class="filter-group"><div class="filter-label">Material Type</div><div class="filter-pills">
+      <div class="filter-pill ${libFilterType==='all'?'active':''}" onclick="libFilterType='all';renderLibrary()">All (${typeCounts.all})</div>
+      ${MAT_TYPES.map(t=>`<div class="filter-pill ${libFilterType===t.id?'active':''}" onclick="libFilterType='${t.id}';renderLibrary()">${t.label} (${typeCounts[t.id]||0})</div>`).join('')}
+    </div></div>
+    <div class="filter-group"><div class="filter-label">Level</div><div class="filter-pills">
+      <div class="filter-pill ${libFilterLevel==='all'?'active':''}" onclick="libFilterLevel='all';renderLibrary()">All</div>
+      ${TIERS.map(t=>`<div class="filter-pill ${libFilterLevel==t.id?'active':''}" onclick="libFilterLevel=${t.id};renderLibrary()">${t.name} (${levelCounts[t.id]||0})</div>`).join('')}
+    </div></div>
+    <div class="filter-group"><div class="filter-label">Skills</div><div class="filter-pills">
+      <div class="filter-pill ${libFilterSkill==='all'?'active':''}" onclick="libFilterSkill='all';libFilterSub='all';renderLibrary()">All</div>
+      ${MS.map(m=>`<div class="filter-pill ${libFilterSkill==m.id?'active':''}" onclick="libFilterSkill=${m.id};libFilterSub='all';renderLibrary()">${m.id} (${skillCounts[m.id]||0})</div>`).join('')}
+    </div></div>`;
+  // Sub-Skills filter — only when skill filter active
+  if(libFilterSkill!=='all'){
+    const bullets=getBulletsForMilestone(libFilterSkill);
+    if(bullets.length>0){
+      const subCounts={};bullets.forEach(b=>{subCounts[b.id]=library.filter(m=>(m.subSkills||[]).includes(b.id)).length;});
+      h+=`<div class="filter-group"><div class="filter-label">Sub-Skills</div><div class="filter-pills">
+        <div class="filter-pill ${libFilterSub==='all'?'active':''}" onclick="libFilterSub='all';renderLibrary()">All</div>
+        ${bullets.filter(b=>subCounts[b.id]>0).map(b=>`<div class="filter-pill pill-mono ${libFilterSub===b.id?'active':''}" onclick="libFilterSub='${b.id}';renderLibrary()">${bulletLabel(b.id)} (${subCounts[b.id]})</div>`).join('')}
+      </div></div>`;
+    }
+  }
+  h+=`<div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);"><div class="filter-label" style="margin-bottom:8px;">Library Stats</div><div style="font-size:12px;color:var(--text-dim);line-height:1.8;">Total Materials: <strong style="color:var(--text)">${library.length}</strong><br>Placeholders: <strong style="color:var(--tier3)">${library.filter(m=>m.placeholder).length}</strong><br>Total Assignments: <strong style="color:var(--accent)">${library.reduce((s,m)=>s+(m.assignments||[]).length,0)}</strong></div></div>`;
+  sb.innerHTML=h;
+}
+
+function renderLibMain(){
+  const main=document.getElementById('libMain');
+  const hasRef=refHasContent();
+  let h='';
+  if(!hasRef)h+=`<div class="ref-notice"><span class="icon">&#9888;</span> Reference Model not loaded. Use "Load Ref Model" to import reference data. Sub-Skill descriptions will populate once loaded.</div>`;
+  h+=`<div class="add-mat-form"><h4>Add Training Material</h4>
+    <div class="form-row"><input class="form-input" id="matTitle" placeholder="Title (e.g. Role-Play: Reading Fabric Cues)"><select id="matType">${MAT_TYPES.map(t=>`<option value="${t.id}">${t.label}</option>`).join('')}</select></div>
+    <div class="form-row"><input class="form-input" id="matDesc" placeholder="Description (what this material teaches)"></div>
+    <div class="form-row"><input class="form-input" id="matUrl" placeholder="URL or file path"><label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim);white-space:nowrap;cursor:pointer;"><input type="checkbox" id="matPlaceholder"> Placeholder</label></div>
+    <div class="form-row"><input class="form-input" id="matIncentive" placeholder="Incentive details — monetary award, gift, day off (optional)"></div>
+    <div class="index-section"><div class="filter-label" style="margin-bottom:8px;">Index to Behaviors</div>
+      <div class="index-label">Level</div>
+      <div class="index-row" id="indexLevels"></div>
+      <div class="index-label">Skills</div>
+      <div class="index-row" id="indexSkills"></div>
+      <div class="index-label">Sub-Skills</div>
+      <div id="indexSubSkills"></div>
+    </div>
+    <button class="btn btn-accent" style="margin-top:12px;" onclick="addMaterial()">+ Add to Library</button></div>`;
+  // Filter
+  let filtered=library;
+  if(libFilterType!=='all')filtered=filtered.filter(m=>m.type===libFilterType);
+  if(libFilterLevel!=='all')filtered=filtered.filter(m=>(m.levels||[]).includes(libFilterLevel));
+  if(libFilterSkill!=='all'){
+    const pre='M'+libFilterSkill+'-';
+    filtered=filtered.filter(m=>(m.skills||[]).includes(libFilterSkill)||(m.subSkills||[]).some(s=>s.startsWith(pre)));
+  }
+  if(libFilterSub!=='all')filtered=filtered.filter(m=>(m.subSkills||[]).includes(libFilterSub));
+  // Group by type
+  const grouped={};
+  filtered.forEach(m=>{if(!grouped[m.type])grouped[m.type]=[];grouped[m.type].push(m);});
+  if(filtered.length===0){
+    h+=`<div class="empty-state" style="padding:40px;"><div class="icon">&#128218;</div><h3>No Materials Yet</h3><p>Add training materials above. Index them to levels, skills, and sub-skills to build a prescriptive training library.</p></div>`;
+  }else{
+    MAT_TYPES.forEach(t=>{
+      if(!grouped[t.id]||grouped[t.id].length===0)return;
+      const items=grouped[t.id];
+      h+=`<div class="lib-milestone-section"><div class="lib-milestone-title"><div class="ms-num" style="border-radius:6px;width:auto;padding:0 10px;"><span style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;">${t.label}</span></div><h3>${t.label}</h3><div class="count">${items.length} material${items.length!==1?'s':''}</div></div>`;
+      items.forEach(mat=>{h+=renderMaterialCard(mat);});
+      h+=`</div>`;
+    });
+  }
+  main.innerHTML=h;
+  renderIndexForm();
+}
+
+function renderMaterialCard(mat){
+  const typeInfo=MAT_TYPES.find(t=>t.id===mat.type)||MAT_TYPES[0];
+  const assignCount=(mat.assignments||[]).length;const viewedCount=(mat.assignments||[]).filter(a=>a.viewedDate).length;
+  const levelTags=(mat.levels||[]).map(id=>{const t=TIERS.find(x=>x.id===id);return `<span class="mat-level-tag l${id}">${t?t.name:''}</span>`;}).join('');
+  const skillTags=(mat.skills||[]).map(id=>{const m=MS.find(x=>x.id===id);return `<span class="mat-skill-tag">${m?m.id+'. '+m.name:''}</span>`;}).join('');
+  const subTags=(mat.subSkills||[]).map(s=>`<span class="mat-bullet-tag">${bulletLabel(s)}</span>`).join('');
+  const allTags=[levelTags,skillTags,subTags].filter(Boolean).join('');
+  return `<div class="mat-card ${mat.placeholder?'mat-placeholder':''}"><div class="mat-card-top">
+    <div class="mat-badges"><div class="mat-type-badge ${typeInfo.cls}">${typeInfo.label}${mat.placeholder?' *':''}</div></div>
+    <div class="mat-card-info"><div class="mat-title">${esc(mat.title)}</div>${mat.desc?`<div class="mat-desc">${esc(mat.desc)}</div>`:''}${mat.incentive?`<div class="mat-desc" style="color:var(--tier1);margin-top:4px;">&#127873; Incentive: ${esc(mat.incentive)}</div>`:''}${mat.url?`<div class="mat-url">${esc(mat.url)}</div>`:''}${allTags?`<div class="mat-tags-wrap">${allTags}</div>`:''}${assignCount?`<div style="font-size:11px;color:var(--text-muted);margin-top:6px;">Assigned ${assignCount}x · Viewed ${viewedCount}x</div>`:''}</div>
+    <div class="mat-card-actions"><button class="btn btn-sm" onclick="startMatFileUpload('${mat.id}')">Import</button>${!mat.placeholder?`<button class="btn btn-sm" onclick="openAssignModal('${mat.id}')">Assign</button>`:''}<button class="btn btn-sm btn-danger" onclick="removeMaterial('${mat.id}')">&times;</button></div>
+  </div></div>`;
+}
+
+// ═══ ADD / REMOVE ═══
+function addMaterial(){
+  const title=document.getElementById('matTitle').value.trim();if(!title){showToast('Title is required');return;}
+  if(pendingLevels.length===0&&pendingSkills.length===0&&pendingSubSkills.length===0){showToast('Select at least one index');return;}
+  const type=document.getElementById('matType').value;
+  const desc=document.getElementById('matDesc').value.trim();
+  const url=document.getElementById('matUrl').value.trim();
+  const placeholder=document.getElementById('matPlaceholder').checked;
+  const incentive=document.getElementById('matIncentive').value.trim();
+  const mat={id:'mat'+Date.now(),title,type,levels:[...pendingLevels],skills:[...pendingSkills],subSkills:[...pendingSubSkills],desc,url,placeholder,incentive,assignments:[]};
+  library.push(mat);
+  document.getElementById('matTitle').value='';document.getElementById('matDesc').value='';
+  document.getElementById('matUrl').value='';document.getElementById('matPlaceholder').checked=false;
+  document.getElementById('matIncentive').value='';pendingLevels=[];pendingSkills=[];pendingSubSkills=[];
+  renderLibrary();showToast('Material added to library');
+}
+function removeMaterial(id){const mat=library.find(m=>m.id===id);if(!confirm(`Remove "${mat?.title}"?`))return;library=library.filter(m=>m.id!==id);renderLibrary();}
+
+
+// ═══ MATERIAL FILE UPLOAD ═══
+let matUploadTargetId=null;
+function startMatFileUpload(matId){matUploadTargetId=matId;document.getElementById('matFileInput').click();}
+function handleMatFileUpload(event){
+  const file=event.target.files[0];if(!file||!matUploadTargetId)return;
+  const mat=library.find(m=>m.id===matUploadTargetId);if(!mat)return;
+  mat.fileName=file.name;
+  mat.url=URL.createObjectURL(file);
+  event.target.value='';matUploadTargetId=null;
+  renderLibrary();showToast(`File "${file.name}" attached`);
+}
+
+
+
+// ═══ ASSIGN MODAL ═══
+let assignModalMatId=null;let assignModalSelected=null;
+function openAssignModal(matId){assignModalMatId=matId;assignModalSelected=null;const mat=library.find(m=>m.id===matId);if(!mat)return;renderAssignModal(mat);}
+
+
+function renderAssignModal(mat){
+  if(!mat)mat=library.find(m=>m.id===assignModalMatId);if(!mat)return;
+  const c=document.getElementById('modalContainer');
+  const matchingPeople=people.filter(p=>(mat.levels||[]).includes(p.autoArchetype));
+  const alreadyAssigned=(mat.assignments||[]).map(a=>a.personId);
+  const autoEligible=matchingPeople.filter(p=>!alreadyAssigned.includes(p.id));
+  let pList='';
+  if(people.length===0){pList='<div style="font-size:13px;color:var(--text-muted);padding:12px;">No associates added yet. Add associates in the Individual Assessments page first.</div>';}
+  else{people.forEach(p=>{
+    const isMatch=matchingPeople.some(m=>m.id===p.id);
+    const isAssigned=alreadyAssigned.includes(p.id);
+    pList+=`<div class="person-option ${assignModalSelected===p.id?'selected':''} ${isAssigned?'already-assigned':''}" onclick="${isAssigned?'':`assignModalSelected='${p.id}';renderAssignModal()`}" style="${isAssigned?'opacity:0.4;cursor:default;':''}"><div><div class="po-name">${esc(p.name)}${isMatch?' <span style="font-size:10px;color:var(--tier1);">● match</span>':''}${isAssigned?' <span style="font-size:10px;color:var(--text-muted);">— already assigned</span>':''}</div><div class="po-store">${esc(p.store||'')}</div></div></div>`;
+  });}
+  const lvlNames=(mat.levels||[]).map(id=>{const t=TIERS.find(x=>x.id===id);return t?t.name:'';}).filter(Boolean).join(', ');
+  c.innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <div class="modal-header"><h3>Assign: ${esc(mat.title)}</h3><button class="btn-ghost" onclick="closeModal()" style="font-size:18px;">&times;</button></div>
+    <div class="modal-body">
+      ${autoEligible.length>0?`<div style="padding:12px 14px;background:var(--tier1-bg);border:1px solid var(--tier1-border);border-radius:var(--radius);margin-bottom:14px;"><div style="font-size:12px;color:var(--tier1);margin-bottom:8px;"><strong>${autoEligible.length}</strong> associate${autoEligible.length!==1?'s':''} match${autoEligible.length===1?'es':''} index level${lvlNames?' ('+lvlNames+')':''}:</div><div style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">${autoEligible.map(p=>esc(p.name)).join(', ')}</div><button class="btn btn-accent btn-sm" onclick="autoAssign()">Auto-Assign All Matches</button></div>`:''}
+      <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">Or select an associate manually:</div>${pList}
+      ${assignModalSelected?`<div style="margin-top:14px;"><div class="section-label">Associate's Email</div><input class="form-input" id="assignEmail" style="width:100%;margin-top:4px;" placeholder="email@example.com" value="${esc(people.find(p=>p.id===assignModalSelected)?.email||'')}"><div style="font-size:11px;color:var(--text-muted);margin-top:6px;">An email will be drafted for you to send. View tracking is manual until backend is connected.</div></div>`:''}</div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal()">Cancel</button>${assignModalSelected?`<button class="btn btn-accent" onclick="confirmAssign()">Assign & Draft Email</button>`:''}</div>
+  </div></div>`;
+}
+
+function autoAssign(){
+  const mat=library.find(m=>m.id===assignModalMatId);if(!mat)return;
+  if(!mat.assignments)mat.assignments=[];
+  const alreadyAssigned=mat.assignments.map(a=>a.personId);
+  
+  const matchingPeople=people.filter(p=>(mat.levels||[]).includes(p.autoArchetype)&&!alreadyAssigned.includes(p.id));
+  
+  
+  if(matchingPeople.length===0){showToast('No new matches to assign');return;}
+  matchingPeople.forEach(p=>{
+    mat.assignments.push({personId:p.id,date:new Date().toISOString().slice(0,10),email:p.email||'',sent:false,viewedDate:null});
+  });
+  closeModal();renderLibrary();showToast(`Assigned to ${matchingPeople.length} associate${matchingPeople.length!==1?'s':''}`);
+}
+
+
+function confirmAssign(){
+  const mat=library.find(m=>m.id===assignModalMatId);const per=people.find(p=>p.id===assignModalSelected);if(!mat||!per)return;
+  const email=(document.getElementById('assignEmail')?.value||'').trim();if(email)per.email=email;
+  if(!mat.assignments)mat.assignments=[];
+  mat.assignments.push({personId:per.id,date:new Date().toISOString().slice(0,10),email:email,sent:true,viewedDate:null});
+  const subject=encodeURIComponent(`Training Material: ${mat.title}`);
+  const lvlNames=(mat.levels||[]).map(id=>{const t=TIERS.find(x=>x.id===id);return t?t.name:'';}).join(', ');
+  const skNames=(mat.skills||[]).map(id=>{const m=MS.find(x=>x.id===id);return m?m.name:'';}).join(', ');
+  const subNames=(mat.subSkills||[]).map(s=>bulletFullLabel(s)).join(', ');
+  const indexStr=[lvlNames?'Level: '+lvlNames:'',skNames?'Skills: '+skNames:'',subNames?'Sub-Skills: '+subNames:''].filter(Boolean).join('\n');
+  const body=encodeURIComponent(`Hi ${per.name},\n\nYour training manager has assigned the following material for your development:\n\nTitle: ${mat.title}\nType: ${mat.type.toUpperCase()}\n${indexStr}\n${mat.desc?'Description: '+mat.desc+'\n':''}${mat.url?'Link: '+mat.url+'\n':''}\n${mat.incentive?'Incentive: '+mat.incentive+'\n':''}\nPlease review this material and confirm with your manager when complete.\n\nThank you!`);
+  if(email){window.open(`mailto:${email}?subject=${subject}&body=${body}`,'_blank');}
+  closeModal();renderLibrary();showToast(`${mat.title} assigned to ${per.name}`);
+}
+function markViewed(matId,personId,assignDate){
+  const mat=library.find(m=>m.id===matId);if(!mat)return;
+  const asn=(mat.assignments||[]).find(a=>a.personId===personId&&a.date===assignDate&&!a.viewedDate);
+  if(asn){asn.viewedDate=new Date().toISOString().slice(0,10);renderLibrary();showToast('Marked as viewed');}
+}
+function closeModal(){document.getElementById('modalContainer').innerHTML='';}
+
+// ═══ EXPORT / IMPORT ═══
+function exportData(){
+  const payload={version:4,page:"library",exportDate:new Date().toISOString(),milestones:MS,refData,library,people};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='training_library_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);showToast('Library data exported');
+}
+function importData(){document.getElementById('importInput').click();}
+function handleImport(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const d=JSON.parse(e.target.result);
+      if(d.version>=4){if(d.refData)refData=d.refData;if(d.library)library=d.library;if(d.people)people=d.people;}
+      else if(d.version>=3){if(d.library)library=d.library;if(d.people)people=d.people;}
+      renderLibrary();showToast('Data imported');
+    }catch(err){showToast('Import failed — invalid file');}
+  };reader.readAsText(file);event.target.value='';
+}
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+init();
+</script>
+</body>
+</html>

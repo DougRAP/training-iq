@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Individual Assessments — Protection Plan Sales Performance Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-raised: #22262f;
+  --surface-hover: #2a2e3a;
+  --border: #2e3340;
+  --border-light: #3a3f4d;
+  --text: #e8eaf0;
+  --text-dim: #8b90a0;
+  --text-muted: #5a5f70;
+  --tier1: #22c55e; --tier1-bg: rgba(34,197,94,0.08); --tier1-border: rgba(34,197,94,0.25);
+  --tier2: #3b82f6; --tier2-bg: rgba(59,130,246,0.08); --tier2-border: rgba(59,130,246,0.25);
+  --tier3: #f59e0b; --tier3-bg: rgba(245,158,11,0.08); --tier3-border: rgba(245,158,11,0.25);
+  --tier4: #ef4444; --tier4-bg: rgba(239,68,68,0.08); --tier4-border: rgba(239,68,68,0.25);
+  --accent: #818cf8; --accent-bg: rgba(129,140,248,0.08); --accent-border: rgba(129,140,248,0.25);
+  --radius: 8px; --radius-lg: 12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{height:6px;width:6px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* ── HEADER ── */
+.header{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.header-left h1{font-size:20px;font-weight:700;letter-spacing:-0.5px;}
+.header-left p{font-size:12px;color:var(--text-dim);margin-top:2px;}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+
+/* ── BUTTONS ── */
+.btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:7px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.btn:hover{background:var(--surface-hover);border-color:var(--border-light);}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-accent:hover{opacity:0.85;}
+.btn-sm{padding:5px 10px;font-size:12px;}
+.btn-danger{border-color:var(--tier4-border);color:var(--tier4);}
+.btn-danger:hover{background:var(--tier4-bg);}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-dim);padding:5px 8px;}
+.btn-ghost:hover{color:var(--text);background:var(--surface-hover);}
+
+/* ── NAV ── */
+.nav-bar{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 40px;}
+.nav-link{padding:12px 24px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;text-decoration:none;}
+.nav-link:hover{color:var(--text-dim);}
+.nav-link.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* ── ASSESS LAYOUT ── */
+.assess-layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:calc(100vh - 110px);}
+
+/* ── PEOPLE SIDEBAR ── */
+.people-panel{border-right:1px solid var(--border);padding:20px;overflow-y:auto;}
+.people-panel h3{font-size:14px;font-weight:600;margin-bottom:14px;color:var(--text-dim);}
+.person-card{padding:12px 14px;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:all 0.15s;}
+.person-card:hover{border-color:var(--border-light);background:var(--surface-hover);}
+.person-card.active{border-color:var(--accent-border);background:var(--accent-bg);}
+.person-card .name{font-size:14px;font-weight:600;}
+.person-card .meta{font-size:11px;color:var(--text-muted);margin-top:3px;}
+.person-card .score-bar{display:flex;gap:2px;margin-top:8px;}
+.person-card .score-segment{flex:1;height:5px;border-radius:2px;background:var(--border);}
+.add-person-form{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.add-person-form input,.form-input{font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);}
+.add-person-form input:focus,.form-input:focus{outline:none;border-color:var(--accent);}
+.add-person-form input::placeholder,.form-input::placeholder{color:var(--text-muted);}
+
+/* ── ARCHETYPE BADGE ── */
+.arch-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;margin-top:4px;}
+.arch-badge.t1{background:var(--tier1-bg);color:var(--tier1);border:1px solid var(--tier1-border);}
+.arch-badge.t2{background:var(--tier2-bg);color:var(--tier2);border:1px solid var(--tier2-border);}
+.arch-badge.t3{background:var(--tier3-bg);color:var(--tier3);border:1px solid var(--tier3-border);}
+.arch-badge.t4{background:var(--tier4-bg);color:var(--tier4);border:1px solid var(--tier4-border);}
+
+/* ── PROTECTION % INPUT ── */
+.pct-input-group{display:flex;align-items:center;gap:6px;margin-top:8px;}
+.pct-input{width:64px;font-family:'JetBrains Mono',monospace;font-size:13px;padding:6px 8px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);text-align:right;}
+.pct-input:focus{outline:none;border-color:var(--accent);}
+.pct-label{font-size:11px;color:var(--text-muted);}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;text-align:center;}
+.stat-card .stat-value{font-size:28px;font-weight:700;letter-spacing:-1px;}
+.stat-card .stat-label{font-size:11px;color:var(--text-dim);margin-top:4px;font-weight:500;}
+.tier-breakdown{display:flex;gap:4px;height:24px;border-radius:var(--radius);overflow:hidden;margin-bottom:20px;}
+.tier-breakdown .seg{transition:width 0.4s;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;min-width:0;}
+.tier-breakdown .seg.t1{background:var(--tier1);}.tier-breakdown .seg.t2{background:var(--tier2);}.tier-breakdown .seg.t3{background:var(--tier3);}.tier-breakdown .seg.t4{background:var(--tier4);}.tier-breakdown .seg.t0{background:var(--border);color:var(--text-muted);}
+
+/* ── TIMELINE STRIP ── */
+.timeline-container{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:20px;}
+.timeline-strip{display:flex;align-items:flex-start;min-width:max-content;position:relative;padding-bottom:12px;}
+.timeline-track{position:absolute;top:19px;left:20px;right:20px;height:2px;background:var(--border);z-index:0;}
+.milestone-dot{display:flex;flex-direction:column;align-items:center;min-width:120px;cursor:pointer;position:relative;z-index:1;padding:0 4px;}
+.milestone-dot .dot{width:36px;height:36px;border-radius:50%;background:var(--surface);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:all 0.2s;color:var(--text-dim);}
+.milestone-dot:hover .dot{border-color:var(--accent);color:var(--text);transform:scale(1.08);}
+.milestone-dot.active .dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 20px rgba(129,140,248,0.3);}
+.milestone-dot .label{margin-top:8px;font-size:10px;font-weight:500;color:var(--text-muted);text-align:center;max-width:110px;line-height:1.35;transition:color 0.2s;}
+.milestone-dot:hover .label,.milestone-dot.active .label{color:var(--text);}
+.assess-pip{width:32px;height:4px;border-radius:2px;margin-top:5px;background:var(--border);}
+.assess-pip.scored-1{background:var(--tier1);}.assess-pip.scored-2{background:var(--tier2);}.assess-pip.scored-3{background:var(--tier3);}.assess-pip.scored-4{background:var(--tier4);}
+
+/* ── ASSESS CARD ── */
+.assess-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;max-width:960px;}
+.assess-card-header{padding:16px 20px;border-bottom:1px solid var(--border);}
+.assess-card-body{padding:18px 20px;}
+
+/* ── GAP SUMMARY BAR ── */
+.gap-summary{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;background:var(--surface-raised);border-radius:var(--radius);margin-bottom:14px;}
+.gap-item{font-size:12px;color:var(--text-dim);}
+.gap-item strong{font-weight:600;}
+.gap-item .val-good{color:var(--tier1);}
+.gap-item .val-warn{color:var(--tier3);}
+.gap-item .val-bad{color:var(--tier4);}
+
+/* ── CARD SECTION (matches reference.html) ── */
+.card-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:16px;overflow:hidden;}
+.card-section-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text);}
+.card-section-header .icon{font-size:14px;opacity:0.7;}
+.card-section-header .card-count{margin-left:auto;font-size:11px;font-weight:500;color:var(--text-muted);}
+
+/* ── BULLET MATRIX TABLE ── */
+.bullet-matrix{width:100%;border-collapse:collapse;}
+.bullet-matrix thead th{padding:8px 12px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;border-bottom:1px solid var(--border);background:var(--surface-raised);}
+.bullet-matrix th.col-text{text-align:left;color:var(--text-dim);width:auto;}
+.bullet-matrix th.col-index{text-align:left;color:var(--text-muted);width:90px;}
+.bullet-matrix tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;cursor:pointer;}
+.bullet-matrix tbody tr:last-child{border-bottom:none;}
+.bullet-matrix tbody tr:hover{background:var(--surface-raised);}
+.bullet-matrix tbody tr.is-gap{background:rgba(239,68,68,0.04);}
+.bullet-matrix td{padding:8px 12px;vertical-align:middle;}
+.bullet-matrix td.td-index{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);white-space:nowrap;}
+.bullet-matrix td.td-text{font-size:12.5px;line-height:1.5;color:var(--text);}
+.bullet-matrix td.td-text.empty-text{color:var(--text-muted);font-style:italic;}
+.bullet-matrix td.td-check{text-align:center;}
+.bullet-matrix td.td-mats{text-align:right;vertical-align:middle;}
+.bullet-matrix td.td-ref{text-align:center;}
+.bullet-matrix th.col-tier{text-align:center;width:70px;}
+.bullet-matrix th.col-tier[data-t="1"]{color:var(--tier1);}
+.bullet-matrix th.col-tier[data-t="2"]{color:var(--tier2);}
+.bullet-matrix th.col-tier[data-t="3"]{color:var(--tier3);}
+.bullet-matrix th.col-tier[data-t="4"]{color:var(--tier4);}
+.bullet-matrix th.col-observed{text-align:center;width:80px;color:var(--accent);}
+.bullet-matrix th.col-mats{text-align:right;width:90px;color:var(--text-muted);}
+
+/* ── MATERIAL COUNT PILL ── */
+.mat-count-pill{font-size:10px;font-weight:500;color:var(--accent);cursor:pointer;white-space:nowrap;padding:2px 6px;border-radius:10px;background:var(--accent-bg);border:1px solid var(--accent-border);transition:all 0.15s;display:inline-block;}
+.mat-count-pill:hover{background:var(--accent);color:#fff;}
+.mat-dropdown{position:relative;display:inline-block;}
+.mat-dropdown-list{position:absolute;right:0;top:100%;margin-top:4px;background:var(--surface-raised);border:1px solid var(--border-light);border-radius:var(--radius);padding:6px 0;min-width:240px;max-width:320px;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:50;display:none;}
+.mat-dropdown-list.open{display:block;}
+.mat-dropdown-item{padding:6px 12px;font-size:11px;line-height:1.4;color:var(--text-dim);border-bottom:1px solid var(--border);}
+.mat-dropdown-item:last-child{border-bottom:none;}
+.mat-dropdown-item .mdi-type{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);margin-right:6px;}
+.mat-dropdown-item .mdi-title{color:var(--text);font-weight:500;}
+.mat-add-link{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--surface-raised);border:1px solid var(--border);color:var(--accent);font-size:14px;font-weight:700;text-decoration:none;margin-left:4px;transition:all 0.15s;vertical-align:middle;}
+.mat-add-link:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* ── READ-ONLY REFERENCE CHECKS ── */
+.chk-ref{width:16px;height:16px;border-radius:4px;border:2px solid var(--border);background:var(--surface-raised);display:inline-flex;align-items:center;justify-content:center;opacity:0.5;}
+.chk-ref.on{border-color:transparent;opacity:0.8;}
+.chk-ref.on::after{content:'✓';font-size:10px;font-weight:700;color:#fff;}
+.chk-ref.on[data-t="1"]{background:var(--tier1);}
+.chk-ref.on[data-t="2"]{background:var(--tier2);}
+.chk-ref.on[data-t="3"]{background:var(--tier3);}
+.chk-ref.on[data-t="4"]{background:var(--tier4);}
+
+/* ── CUSTOM CHECKBOXES ── */
+.chk{width:24px;height:24px;border-radius:5px;border:2px solid var(--border);background:var(--surface-raised);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+.chk:hover{border-color:var(--border-light);transform:scale(1.08);}
+.chk.on{border-color:transparent;}
+.chk.on::after{content:'✓';font-size:14px;font-weight:700;color:#fff;}
+.chk.on.t1{background:var(--tier1);}
+.chk.on.t2{background:var(--tier2);}
+.chk.on.t3{background:var(--tier3);}
+.chk.on.t4{background:var(--tier4);}
+.chk.on.t-good{background:var(--tier1);}
+.chk.on.t-warn{background:var(--tier4);}
+
+/* ── SECTION LABEL ── */
+.section-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.section-label .icon{font-size:12px;}
+textarea.field{width:100%;min-height:80px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius);padding:10px;font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.6;color:var(--text);resize:vertical;transition:border-color 0.2s;}
+textarea.field:focus{outline:none;border-color:var(--accent);}
+textarea.field::placeholder{color:var(--text-muted);font-style:italic;}
+
+/* ── TRAINING LOG ── */
+.training-entry{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:var(--surface-raised);border-radius:var(--radius);margin-bottom:6px;font-size:12px;}
+.training-entry .date{color:var(--text-muted);white-space:nowrap;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:11px;}
+.training-entry .desc{flex:1;color:var(--text-dim);line-height:1.4;}
+.training-entry .remove-entry{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;padding:0 4px;}
+.training-entry .remove-entry:hover{color:var(--tier4);}
+.add-training-row{display:flex;gap:6px;margin-top:6px;}
+.add-training-row input{flex:1;font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-raised);color:var(--text);}
+.add-training-row input:focus{outline:none;border-color:var(--accent);}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:60px 40px;color:var(--text-dim);}
+.empty-state .icon{font-size:40px;margin-bottom:12px;opacity:0.4;}
+.empty-state h3{font-size:16px;font-weight:600;margin-bottom:6px;color:var(--text);}
+.empty-state p{font-size:13px;max-width:480px;margin:0 auto;line-height:1.6;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface-raised);border:1px solid var(--border-light);padding:10px 18px;border-radius:var(--radius);font-size:13px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,0.4);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:100;}
+.toast.show{transform:translateY(0);opacity:1;}
+#importInput,#refModelInput{display:none;}
+
+/* ── REF NOTICE ── */
+.ref-notice{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--tier3-bg);border:1px solid var(--tier3-border);border-radius:var(--radius);margin-bottom:16px;font-size:12px;color:var(--tier3);}
+.ref-notice .icon{font-size:16px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .assess-layout{grid-template-columns:1fr;}
+  .people-panel{border-right:none;border-bottom:1px solid var(--border);max-height:220px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .header,.nav-bar{padding-left:16px;padding-right:16px;}
+  .bullet-matrix th.col-tier,.bullet-matrix td.td-ref{width:50px;padding:6px 2px;}
+}
+@media(max-width:700px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .gap-summary{flex-direction:column;gap:6px;}
+  .bullet-matrix th.col-index,.bullet-matrix td.td-index{display:none;}
+  .bullet-matrix th.col-tier,.bullet-matrix td.td-ref{display:none;}
+  .bullet-matrix th.col-mats,.bullet-matrix td.td-mats{display:none;}
+  .chk{width:44px;height:44px;border-radius:8px;}
+  .chk.on::after{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Protection Plan Sales Performance Map</h1>
+    <p>Individual Assessments &mdash; Sales Associate Observation &amp; Scoring</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="loadRefModel()">Load Ref Model</button>
+    <button class="btn" onclick="importData()">Import</button>
+    <button class="btn btn-accent" onclick="exportData()">Export</button>
+    <input type="file" id="importInput" accept=".json" onchange="handleImport(event)">
+    <input type="file" id="refModelInput" accept=".json" onchange="handleRefModelLoad(event)">
+  </div>
+</div>
+
+<div class="nav-bar">
+  <a class="nav-link" href="reference.html">Reference Model</a>
+  <a class="nav-link active" href="assess.html">Individual Assessments</a>
+  <a class="nav-link" href="library.html">Training Library</a>
+</div>
+
+<div class="assess-layout">
+  <div class="people-panel" id="peoplePanel"></div>
+  <div class="assess-main" id="assessMain">
+    <div style="padding:20px;">
+      <div class="empty-state">
+        <div class="icon">&#128100;</div>
+        <h3>Add a Sales Associate</h3>
+        <p>Use the panel on the left to add a team member, then score their performance at each milestone.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// CONSTANTS
+// ══════════════════════════════════════════════
+const MS = [
+  {id:1, name:"Greeting & Rapport"},
+  {id:2, name:"Discovery & Lifestyle"},
+  {id:3, name:"Product Experience"},
+  {id:4, name:"Protection Discussion"},
+  {id:5, name:"Objection Handling"},
+  {id:6, name:"Close"},
+  {id:7, name:"Delivery & Follow-Up"}
+];
+
+const TIERS = [
+  {id:1, name:"Expert", sub:"Albert"},
+  {id:2, name:"Competent", sub:"Solid performer"},
+  {id:3, name:"Developing", sub:"Needs coaching"},
+  {id:4, name:"Avoidant", sub:"Andrea"}
+];
+
+const CARD_TYPES = [
+  {key:"intel",    label:"Intel Gathered",          icon:"&#128065;", desc:"What to observe"},
+  {key:"interaction", label:"Interaction / Dialogue", icon:"&#128172;", desc:"What to say/do"},
+  {key:"watchFor", label:"Watch For",               icon:"&#9888;",   desc:"Anti-patterns"}
+];
+
+const MAT_TYPES = [
+  {id:'podcast', label:'Podcast'},
+  {id:'pdf',     label:'PDF'},
+  {id:'video',   label:'Video'},
+  {id:'quiz',    label:'Quiz'},
+  {id:'incentive', label:'Incentive'}
+];
+
+// ── PROTECTION % THRESHOLDS ──
+const THRESHOLDS = [
+  {min:12, tierId:1, label:"Expert"},
+  {min:10, tierId:2, label:"Competent"},
+  {min:7,  tierId:3, label:"Developing"},
+  {min:0,  tierId:4, label:"Avoidant"}
+];
+
+// ── STATE ──
+let refData = {};
+let people = [];
+let library = [];
+let activePerson = null;
+let activeMs = null;
+
+// ══════════════════════════════════════════════
+// DEFAULT CHECK PATTERNS (mirrors reference.html)
+// ══════════════════════════════════════════════
+function archetypeDefaults(cardKey, bulletIdx) {
+  if (cardKey === 'watchFor') {
+    return { 1:false, 2:bulletIdx>=4, 3:bulletIdx>=2, 4:true };
+  }
+  return { 1:true, 2:bulletIdx<=3, 3:bulletIdx<=1, 4:false };
+}
+
+// ══════════════════════════════════════════════
+// ARCHETYPE FROM PROTECTION %
+// ══════════════════════════════════════════════
+function archetypeFromPct(pct) {
+  if (pct === null || pct === undefined || pct === '') return null;
+  const p = parseFloat(pct);
+  if (isNaN(p)) return null;
+  for (const t of THRESHOLDS) {
+    if (p >= t.min) return t.tierId;
+  }
+  return 4;
+}
+
+function tierName(id) {
+  const t = TIERS.find(x => x.id === id);
+  return t ? t.name : '—';
+}
+
+function tierColor(id) {
+  return {1:'var(--tier1)',2:'var(--tier2)',3:'var(--tier3)',4:'var(--tier4)'}[id] || 'var(--text-muted)';
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+function init() {
+  // Initialize refData with same structure as reference.html
+  MS.forEach(m => {
+    if (!refData[m.id]) {
+      refData[m.id] = {};
+      CARD_TYPES.forEach(ct => {
+        refData[m.id][ct.key] = [];
+        for (let i = 0; i < 5; i++) {
+          refData[m.id][ct.key].push({
+            id: makeBulletId(m.id, ct.key, i + 1),
+            text: "",
+            checks: archetypeDefaults(ct.key, i),
+            custom: false
+          });
+        }
+      });
+    }
+  });
+  renderPeoplePanel();
+}
+
+function makeBulletId(msId, cardKey, num) {
+  const cardCode = {intel:'INTEL', interaction:'INTER', watchFor:'WATCH'}[cardKey];
+  return `M${msId}-${cardCode}-${num}`;
+}
+
+// ══════════════════════════════════════════════
+// CHECK INITIALIZATION FOR A PERSON+MILESTONE
+// ══════════════════════════════════════════════
+function initMilestoneChecks(person, msId) {
+  const md = person.milestones[msId];
+  if (md.checks && Object.keys(md.checks).length > 0) return; // already initialized
+  md.checks = {};
+  const arch = person.autoArchetype || 4; // default to Avoidant if no archetype
+  CARD_TYPES.forEach(ct => {
+    const bullets = refData[msId]?.[ct.key] || [];
+    bullets.forEach((b, i) => {
+      // Use the reference model's stored checks if available, else use formula defaults
+      const defaultVal = b.checks ? b.checks[arch] : archetypeDefaults(ct.key, i)[arch];
+      md.checks[b.id] = !!defaultVal;
+    });
+  });
+}
+
+// ══════════════════════════════════════════════
+// DERIVED TIER FOR A MILESTONE
+// ══════════════════════════════════════════════
+function derivedTier(person, msId) {
+  const md = person.milestones[msId];
+  if (!md || !md.assessed) return 0;
+  // Count Intel + Interaction checks vs Expert totals
+  let checked = 0, total = 0;
+  ['intel','interaction'].forEach(ck => {
+    const bullets = refData[msId]?.[ck] || [];
+    bullets.forEach(b => {
+      total++;
+      if (md.checks?.[b.id]) checked++;
+    });
+  });
+  if (total === 0) return 0;
+  const pct = checked / total;
+  if (pct >= 0.9) return 1;
+  if (pct >= 0.7) return 2;
+  if (pct >= 0.4) return 3;
+  return 4;
+}
+
+// ══════════════════════════════════════════════
+// PEOPLE PANEL
+// ══════════════════════════════════════════════
+function renderPeoplePanel() {
+  const pn = document.getElementById('peoplePanel');
+  let h = '<h3>Sales Associates</h3>';
+
+  people.forEach(p => {
+    const assessed = MS.filter(m => p.milestones[m.id]?.assessed).length;
+    const segs = MS.map(m => {
+      const dt = derivedTier(p, m.id);
+      const c = {0:'var(--border)',1:'var(--tier1)',2:'var(--tier2)',3:'var(--tier3)',4:'var(--tier4)'};
+      return `<div class="score-segment" style="background:${c[dt]}"></div>`;
+    }).join('');
+    const arch = p.autoArchetype;
+    const archStr = arch ? `<span class="arch-badge t${arch}">${tierName(arch)}</span>` : '';
+
+    h += `<div class="person-card ${activePerson===p.id?'active':''}" onclick="selectPerson('${p.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div class="name">${esc(p.name)}</div>
+          <div class="meta">${esc(p.store||'')}${p.store?' · ':''}${assessed}/7 assessed</div>
+          ${archStr}
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();removePerson('${p.id}')" title="Remove">&times;</button>
+      </div>
+      <div class="score-bar">${segs}</div>
+    </div>`;
+  });
+
+  h += `<div class="add-person-form">
+    <input id="newName" placeholder="Name" onkeydown="if(event.key==='Enter')addPerson()">
+    <input id="newStore" placeholder="Store / Location (optional)" onkeydown="if(event.key==='Enter')addPerson()">
+    <div class="pct-input-group" style="margin-top:0;">
+      <span class="pct-label">Protection %</span>
+      <input class="pct-input" id="newPct" type="number" step="0.1" min="0" max="100" placeholder="—"
+        onkeydown="if(event.key==='Enter')addPerson()">
+      <span class="pct-label">%</span>
+    </div>
+    <button class="btn btn-accent" onclick="addPerson()">+ Add Associate</button>
+  </div>`;
+  pn.innerHTML = h;
+}
+
+function addPerson() {
+  const n = document.getElementById('newName').value.trim();
+  if (!n) return;
+  const s = document.getElementById('newStore').value.trim();
+  const pctVal = document.getElementById('newPct').value.trim();
+  const pct = pctVal === '' ? null : parseFloat(pctVal);
+  const arch = archetypeFromPct(pct);
+  const p = {
+    id: 'p' + Date.now(),
+    name: n,
+    store: s,
+    email: '',
+    dateAdded: new Date().toISOString().slice(0, 10),
+    protectionPct: pct,
+    autoArchetype: arch,
+    milestones: {}
+  };
+  MS.forEach(m => {
+    p.milestones[m.id] = { assessed: false, checks: {}, comments: '', training: [] };
+  });
+  people.push(p);
+  activePerson = p.id;
+  activeMs = null;
+  renderPeoplePanel();
+  renderAssessMain();
+  showToast(`${n} added${arch ? ' — ' + tierName(arch) : ''}`);
+}
+
+function removePerson(id) {
+  const p = people.find(x => x.id === id);
+  if (!confirm(`Remove ${p?.name}?`)) return;
+  people = people.filter(x => x.id !== id);
+  if (activePerson === id) { activePerson = null; activeMs = null; }
+  renderPeoplePanel();
+  renderAssessMain();
+}
+
+function selectPerson(id) {
+  activePerson = id;
+  activeMs = null;
+  renderPeoplePanel();
+  renderAssessMain();
+}
+
+// ══════════════════════════════════════════════
+// PROTECTION % UPDATE
+// ══════════════════════════════════════════════
+function updateProtectionPct(val) {
+  const p = people.find(x => x.id === activePerson);
+  if (!p) return;
+  const num = val === '' ? null : parseFloat(val);
+  p.protectionPct = num;
+  const newArch = archetypeFromPct(num);
+  const oldArch = p.autoArchetype;
+  p.autoArchetype = newArch;
+
+  // Reset defaults on unassessed milestones when archetype changes
+  if (newArch !== oldArch) {
+    MS.forEach(m => {
+      const md = p.milestones[m.id];
+      if (md && !md.assessed) {
+        md.checks = {}; // clear so initMilestoneChecks will re-init with new archetype
+      }
+    });
+  }
+  renderPeoplePanel();
+  renderAssessMain();
+}
+
+// ══════════════════════════════════════════════
+// MAIN CONTENT
+// ══════════════════════════════════════════════
+function renderAssessMain() {
+  const el = document.getElementById('assessMain');
+  const p = people.find(x => x.id === activePerson);
+
+  if (!p) {
+    el.innerHTML = '<div style="padding:20px;"><div class="empty-state"><div class="icon">&#128100;</div><h3>Select or Add a Sales Associate</h3><p>Use the panel on the left to add a team member and score their performance.</p></div></div>';
+    return;
+  }
+
+  // Check if reference model has content
+  const refHasContent = MS.some(m => CARD_TYPES.some(ct => refData[m.id]?.[ct.key]?.some(b => b.text?.trim())));
+
+  // Stats
+  const assessed = MS.filter(m => p.milestones[m.id]?.assessed).length;
+  let totalBehaviors = 0, checkedBehaviors = 0, totalGaps = 0, watchForCount = 0;
+  MS.forEach(m => {
+    const md = p.milestones[m.id];
+    if (!md?.assessed) return;
+    ['intel','interaction'].forEach(ck => {
+      const bullets = refData[m.id]?.[ck] || [];
+      bullets.forEach(b => {
+        totalBehaviors++;
+        if (md.checks?.[b.id]) checkedBehaviors++;
+        else totalGaps++;
+      });
+    });
+    (refData[m.id]?.watchFor || []).forEach(b => {
+      if (md.checks?.[b.id]) watchForCount++;
+    });
+  });
+
+  // Tier breakdown from derived tiers
+  const tc = [0,0,0,0,0];
+  MS.forEach(m => tc[derivedTier(p, m.id)]++);
+  const bsegs = [1,2,3,4,0].map(t => {
+    const pct = tc[t] / MS.length * 100;
+    if (!pct) return '';
+    
+    return `<div class="seg t${t}" style="width:${pct}%">${pct >= 12 ? (t === 0 ? '?' : tc[t]) : ''}</div>`;
+    
+  }).join('');
+
+  
+  const arch = p.autoArchetype;
+  const archBadge = arch ? `<span class="arch-badge t${arch}" style="margin-left:12px;">${tierName(arch)} — ${p.protectionPct}%</span>` : '';
+
+  let h = `<div style="padding:20px;">`;
+
+  // Ref notice
+  if (!refHasContent) {
+    h += `<div class="ref-notice"><span class="icon">&#9888;</span> Reference Model has no behavior content yet. Import a reference model or configure it in the Reference Model page first. Checkboxes will still work but bullet text will be empty.</div>`;
+  }
+
+  // Person header + protection %
+  h += `<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
+    <div>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+        <h2 style="font-size:20px;font-weight:700;">${esc(p.name)}</h2>
+        ${archBadge}
+      </div>
+      <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">${esc(p.store||'No store')} · Added ${p.dateAdded}</div>
+    </div>
+    <div class="pct-input-group">
+      <span class="pct-label">Protection %</span>
+      <input class="pct-input" type="number" step="0.1" min="0" max="100" placeholder="—"
+        value="${p.protectionPct !== null ? p.protectionPct : ''}"
+        onchange="updateProtectionPct(this.value)"
+        onkeydown="if(event.key==='Enter')this.blur()">
+      <span class="pct-label">%</span>
+    </div>
+  </div>`;
+
+  // Stats grid
+  const avgDisplay = totalBehaviors > 0 ? Math.round(checkedBehaviors / totalBehaviors * 100) + '%' : '—';
+  h += `<div class="stats-grid">
+    <div class="stat-card"><div class="stat-value">${assessed}<span style="font-size:14px;color:var(--text-muted);">/${MS.length}</span></div><div class="stat-label">Milestones Assessed</div><button class="btn btn-sm btn-danger" style="margin-top:8px;" onclick="resetAllMilestones()">Reset</button></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--tier1);">${avgDisplay}</div><div class="stat-label">Behaviors Demonstrated</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--tier4);">${totalGaps}</div><div class="stat-label">Training Gaps</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--tier3);">${watchForCount}</div><div class="stat-label">Anti-Patterns Observed</div></div>
+  </div>
+  <div class="tier-breakdown">${bsegs || '<div class="seg t0" style="width:100%">No assessments yet</div>'}</div>`;
+
+  // Timeline
+  h += `<div class="timeline-container"><div class="timeline-strip"><div class="timeline-track"></div>`;
+  MS.forEach(m => {
+    const dt = derivedTier(p, m.id);
+    const act = activeMs === m.id;
+    
+    const isAssessed = p.milestones[m.id]?.assessed;
+  h += `<div class="milestone-dot ${act?'active':isAssessed?'assessed':''}" onclick="selectMilestone(${m.id})">
+      <div class="dot">${m.id}</div>
+      <div class="label">${m.name}</div>
+      <div class="assess-pip ${dt > 0 ? 'scored-'+dt : ''}"></div>
+    </div>`;
+  });
+  h += `</div></div>`;
+
+  // Milestone card
+  if (activeMs) {
+    h += renderMilestoneCard(p);
+  }
+
+  h += '</div>';
+  el.innerHTML = h;
+}
+
+// ══════════════════════════════════════════════
+// MILESTONE ASSESSMENT CARD
+// ══════════════════════════════════════════════
+function renderMilestoneCard(person) {
+  const m = MS.find(x => x.id === activeMs);
+  const md = person.milestones[activeMs];
+  if (!md) return '';
+
+  // Initialize checks from archetype defaults if first visit
+  initMilestoneChecks(person, activeMs);
+
+  // Mark as assessed when opened
+  //if (!md.assessed) {
+  //  md.assessed = true;
+  //  renderPeoplePanel(); // update sidebar count
+  //}
+
+  const prev = activeMs > 1 ? `<button class="btn btn-sm" onclick="selectMilestone(${activeMs-1})">&larr;</button>` : '';
+  const next = activeMs < MS.length ? `<button class="btn btn-sm" onclick="selectMilestone(${activeMs+1})">&rarr;</button>` : '';
+
+  // Gap summary for this milestone
+  let msChecked = 0, msTotal = 0, msGaps = 0, msWatch = 0;
+  ['intel','interaction'].forEach(ck => {
+    (refData[activeMs]?.[ck] || []).forEach(b => {
+      msTotal++;
+      if (md.checks[b.id]) msChecked++;
+      else msGaps++;
+    });
+  });
+  (refData[activeMs]?.watchFor || []).forEach(b => {
+    if (md.checks[b.id]) msWatch++;
+  });
+
+  const dt = derivedTier(person, activeMs);
+  const dtColor = tierColor(dt);
+
+  let h = `<div class="assess-card">
+    <div class="assess-card-header">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="milestone-header"><div class="number">${m.id}</div><h2>${m.name}</h2></div>
+        <div style="display:flex;gap:6px;">${prev}${next}</div>
+      </div>
+      <div class="gap-summary" style="margin-top:12px;">
+        <div class="gap-item">Derived Tier: <strong style="color:${dtColor}">${dt > 0 ? tierName(dt) : '—'}</strong></div>
+        <div class="gap-item">Behaviors: <strong class="${msChecked === msTotal ? 'val-good' : msChecked >= msTotal*0.5 ? 'val-warn' : 'val-bad'}">${msChecked}/${msTotal}</strong></div>
+        <div class="gap-item">Gaps: <strong class="${msGaps === 0 ? 'val-good' : 'val-bad'}">${msGaps}</strong></div>
+        <div class="gap-item">Anti-Patterns: <strong class="${msWatch === 0 ? 'val-good' : 'val-bad'}">${msWatch}</strong></div>
+      </div>
+    </div>
+    <div class="assess-card-body">`;
+
+  // Render checkbox sections
+  CARD_TYPES.forEach(ct => {
+    h += renderAssessSection(person, activeMs, ct, md);
+  });
+
+  // Observer Comments
+  h += `<div style="margin-top:18px;">
+    <div class="section-label"><span class="icon">&#128221;</span> Observer Comments</div>
+    <textarea class="field" placeholder="What did you observe at this milestone?" oninput="updateComments(${activeMs},this.value)">${esc(md.comments)}</textarea>
+  </div>`;
+
+  // Training Log
+  let trH = '';
+  (md.training || []).forEach((t, i) => {
+    trH += `<div class="training-entry"><div class="date">${t.date}</div><div class="desc">${esc(t.desc)}</div><button class="remove-entry" onclick="removeTraining(${activeMs},${i})">&times;</button></div>`;
+  });
+  h += `<div style="margin-top:18px;">
+    <div class="section-label"><span class="icon">&#127891;</span> Training Log</div>
+    ${trH || '<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">No entries yet.</div>'}
+    <div class="add-training-row">
+      <input id="trI_${activeMs}" placeholder="Log training material manually" onkeydown="if(event.key==='Enter')addTraining(${activeMs})">
+      <button class="btn btn-sm" onclick="addTraining(${activeMs})">+ Log</button>
+    </div>
+  </div>`;
+
+  h += `</div></div>`;
+  return h;
+}
+
+// ══════════════════════════════════════════════
+// MATERIAL MATCHING FOR GAPS
+// ══════════════════════════════════════════════
+function getMatchingMaterials(bulletId, msId) {
+  // Match: exact bulletIndex match OR same milestone with null/empty bulletIndex (general)
+  return library.filter(m =>
+    m.bulletIndex === bulletId ||
+    (m.milestoneId === msId && !m.bulletIndex)
+  );
+}
+
+function toggleMatDropdown(event, dropdownId) {
+  event.stopPropagation();
+  const el = document.getElementById(dropdownId);
+  if (!el) return;
+  const isOpen = el.classList.contains('open');
+  // Close all open dropdowns first
+  document.querySelectorAll('.mat-dropdown-list.open').forEach(d => d.classList.remove('open'));
+  if (!isOpen) el.classList.toggle('open');
+}
+
+// Close dropdowns on outside click
+document.addEventListener('click', () => {
+  document.querySelectorAll('.mat-dropdown-list.open').forEach(d => d.classList.remove('open'));
+});
+
+// ══════════════════════════════════════════════
+// ASSESS CHECKBOX SECTION
+// ══════════════════════════════════════════════
+function renderAssessSection(person, msId, ct, md) {
+  const bullets = refData[msId]?.[ct.key] || [];
+  if (bullets.length === 0) return '';
+
+  const isWatch = ct.key === 'watchFor';
+  let checkedCount = 0;
+  bullets.forEach(b => { if (md.checks[b.id]) checkedCount++; });
+
+  const countLabel = isWatch
+    ? `${checkedCount} flagged`
+    : `${checkedCount}/${bullets.length}`;
+
+  let h = `<div class="card-section">
+    <div class="card-section-header">
+      <span class="icon">${ct.icon}</span> ${ct.label}
+      <span style="font-size:11px;font-weight:400;color:var(--text-muted);margin-left:4px;">— ${ct.desc}</span>
+      <span class="card-count">${countLabel}</span>
+    </div>
+    <table class="bullet-matrix"><thead><tr>
+      <th class="col-index">Index</th>
+      <th class="col-text">Behavior</th>
+      ${TIERS.map(t => `<th class="col-tier" data-t="${t.id}">${t.name}</th>`).join('')}
+      <th class="col-observed">Observed</th>
+      <th class="col-mats">Materials</th>
+    </tr></thead><tbody>`;
+
+  bullets.forEach((b, i) => {
+    const isOn = !!md.checks[b.id];
+    const isGap = !isWatch && !isOn && b.text?.trim();
+    const isFlagged = isWatch && isOn;
+    const chkClass = isWatch ? (isOn ? 't-warn' : '') : (isOn ? 't-good' : '');
+    const hasText = b.text?.trim();
+
+    // Reference checks from the model defaults per archetype
+    const refChecks = TIERS.map(t => {
+      const refOn = b.checks ? !!b.checks[t.id] : false;
+      return `<td class="td-ref"><div class="chk-ref ${refOn ? 'on' : ''}" data-t="${t.id}"></div></td>`;
+    }).join('');
+
+    // Material count for gap/flagged rows
+    let matCell = '';
+    if (isGap || isFlagged) {
+      const mats = getMatchingMaterials(b.id, msId);
+      if (mats.length > 0) {
+        const ddId = `mdd-${msId}-${ct.key}-${i}`;
+        const matItems = mats.map(m => {
+          const ti = MAT_TYPES.find(t => t.id === m.type);
+          return `<div class="mat-dropdown-item"><span class="mdi-type">${ti ? ti.label : m.type}</span><span class="mdi-title">${esc(m.title)}</span></div>`;
+        }).join('');
+        matCell = `<div class="mat-dropdown">
+          <span class="mat-count-pill" onclick="toggleMatDropdown(event,'${ddId}')">${mats.length} mat</span>
+          <div class="mat-dropdown-list" id="${ddId}">${matItems}</div>
+        </div>`;
+      }
+      matCell += `<a class="mat-add-link" href="library.html?milestone=${msId}&bullet=${encodeURIComponent(b.id)}" onclick="event.stopPropagation();" title="Add training material for ${b.id}">+</a>`;
+    }
+
+    h += `<tr class="${isGap ? 'is-gap' : ''}" onclick="toggleAssessCheck(${msId},'${ct.key}',${i})">
+      <td class="td-index">${b.id}</td>
+      <td class="td-text ${hasText ? '' : 'empty-text'}">${hasText ? esc(b.text) : '(not yet defined)'}</td>
+      ${refChecks}
+      <td class="td-check"><div class="chk ${isOn ? 'on '+chkClass : ''}"></div></td>
+      <td class="td-mats">${matCell}</td>
+    </tr>`;
+  });
+
+  h += `</tbody></table></div>`;
+  return h;
+}
+
+// ══════════════════════════════════════════════
+// INTERACTIONS
+// ══════════════════════════════════════════════
+
+
+function selectMilestone(id) {
+  activeMs = id;
+  const p = people.find(x => x.id === activePerson);
+  if (p) {
+    const md = p.milestones[id];
+    if (md && !md.assessed) {
+      md.assessed = true;
+      initMilestoneChecks(p, id);
+    }
+  }
+  renderPeoplePanel();
+  renderAssessMain();
+}
+
+
+function resetMilestone(id) {
+  const p = people.find(x => x.id === activePerson);
+  if (!p) return;
+  const md = p.milestones[id];
+  if (!md) return;
+  md.checks = {};
+  md.assessed = false;
+  activeMs = null;
+  renderPeoplePanel();
+  renderAssessMain();
+  showToast('Milestone reset');
+}
+
+function resetAllMilestones() {
+  const p = people.find(x => x.id === activePerson);
+  if (!p) return;
+  MS.forEach(m => {
+    const md = p.milestones[m.id];
+    if (md) {
+      md.checks = {};
+      md.assessed = false;
+    }
+  });
+  activeMs = null;
+  renderPeoplePanel();
+  renderAssessMain();
+  showToast('All milestones reset');
+}
+
+function toggleAssessCheck(msId, cardKey, idx) {
+  const p = people.find(x => x.id === activePerson);
+  if (!p) return;
+  const bullets = refData[msId]?.[cardKey] || [];
+  const b = bullets[idx];
+  if (!b) return;
+  const md = p.milestones[msId];
+  md.checks[b.id] = !md.checks[b.id];
+  renderAssessMain();
+}
+
+function updateComments(msId, val) {
+  const p = people.find(x => x.id === activePerson);
+  if (!p) return;
+  if (!p.milestones[msId]) p.milestones[msId] = { assessed:true, checks:{}, comments:'', training:[] };
+  p.milestones[msId].comments = val;
+}
+
+function addTraining(msId) {
+  const inp = document.getElementById('trI_' + msId);
+  if (!inp) return;
+  const d = inp.value.trim();
+  if (!d) return;
+  const p = people.find(x => x.id === activePerson);
+  if (!p) return;
+  const md = p.milestones[msId];
+  if (!md.training) md.training = [];
+  md.training.push({ date: new Date().toISOString().slice(0, 10), desc: d });
+  renderAssessMain();
+  showToast('Training logged');
+}
+
+function removeTraining(msId, idx) {
+  const p = people.find(x => x.id === activePerson);
+  if (!p || !p.milestones[msId]?.training) return;
+  p.milestones[msId].training.splice(idx, 1);
+  renderAssessMain();
+}
+
+// ══════════════════════════════════════════════
+// EXPORT / IMPORT
+// ══════════════════════════════════════════════
+function exportData() {
+  const payload = {
+    version: 4,
+    page: "assess",
+    exportDate: new Date().toISOString(),
+    milestones: MS,
+    refData,
+    people,
+    library
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'assessments_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Assessment data exported');
+}
+
+function importData() { document.getElementById('importInput').click(); }
+
+function loadRefModel() { document.getElementById('refModelInput').click(); }
+
+function handleRefModelLoad(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const d = JSON.parse(e.target.result);
+      if (d.refData) {
+        refData = d.refData;
+        activePerson = activePerson; // keep selection
+        activeMs = activeMs;
+        renderPeoplePanel();
+        renderAssessMain();
+        showToast('Reference model loaded');
+      } else {
+        showToast('No reference data found in file');
+      }
+    } catch(err) {
+      showToast('Load failed — invalid file');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function handleImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const d = JSON.parse(e.target.result);
+      if (d.version >= 4) {
+        if (d.refData) refData = d.refData;
+        if (d.people) people = d.people;
+        if (d.library) library = d.library;
+      } else if (d.version >= 2) {
+        if (d.people) people = d.people;
+        showToast('V3 people imported — reference model needs V4 import');
+      }
+      activePerson = null;
+      activeMs = null;
+      renderPeoplePanel();
+      renderAssessMain();
+      showToast('Data imported');
+    } catch(err) {
+      showToast('Import failed — invalid file');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ══════════════════════════════════════════════
+// UTILITY
+// ══════════════════════════════════════════════
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+
+// ── BOOT ──
+init();
+</script>
+</body>
+</html>

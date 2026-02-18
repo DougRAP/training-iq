@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference Model — Protection Plan Sales Performance Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-raised: #22262f;
+  --surface-hover: #2a2e3a;
+  --border: #2e3340;
+  --border-light: #3a3f4d;
+  --text: #e8eaf0;
+  --text-dim: #8b90a0;
+  --text-muted: #5a5f70;
+  --tier1: #22c55e; --tier1-bg: rgba(34,197,94,0.08); --tier1-border: rgba(34,197,94,0.25);
+  --tier2: #3b82f6; --tier2-bg: rgba(59,130,246,0.08); --tier2-border: rgba(59,130,246,0.25);
+  --tier3: #f59e0b; --tier3-bg: rgba(245,158,11,0.08); --tier3-border: rgba(245,158,11,0.25);
+  --tier4: #ef4444; --tier4-bg: rgba(239,68,68,0.08); --tier4-border: rgba(239,68,68,0.25);
+  --accent: #818cf8; --accent-bg: rgba(129,140,248,0.08); --accent-border: rgba(129,140,248,0.25);
+  --radius: 8px; --radius-lg: 12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{height:6px;width:6px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* ── HEADER ── */
+.header{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.header-left h1{font-size:20px;font-weight:700;letter-spacing:-0.5px;}
+.header-left p{font-size:12px;color:var(--text-dim);margin-top:2px;}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+
+/* ── BUTTONS ── */
+.btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:7px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.btn:hover{background:var(--surface-hover);border-color:var(--border-light);}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-accent:hover{opacity:0.85;}
+.btn-sm{padding:5px 10px;font-size:12px;}
+.btn-danger{border-color:var(--tier4-border);color:var(--tier4);}
+.btn-danger:hover{background:var(--tier4-bg);}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-dim);padding:5px 8px;}
+.btn-ghost:hover{color:var(--text);background:var(--surface-hover);}
+
+/* ── NAV PLACEHOLDER ── */
+.nav-bar{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 40px;}
+.nav-link{padding:12px 24px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;text-decoration:none;}
+.nav-link:hover{color:var(--text-dim);}
+.nav-link.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* ── LEGEND / PROGRESS ── */
+.legend{display:flex;gap:18px;padding:10px 40px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim);}
+.legend-swatch{width:10px;height:10px;border-radius:3px;}
+.progress-bar-container{padding:8px 40px 0;display:flex;align-items:center;gap:12px;}
+.progress-text{font-size:11px;color:var(--text-muted);white-space:nowrap;font-weight:500;}
+.progress-bar{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.4s;}
+
+/* ── TIMELINE STRIP ── */
+.timeline-container{padding:24px 40px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.timeline-strip{display:flex;align-items:flex-start;min-width:max-content;position:relative;padding-bottom:16px;}
+.timeline-track{position:absolute;top:19px;left:20px;right:20px;height:2px;background:var(--border);z-index:0;}
+.milestone-dot{display:flex;flex-direction:column;align-items:center;min-width:130px;cursor:pointer;position:relative;z-index:1;padding:0 4px;}
+.milestone-dot .dot{width:36px;height:36px;border-radius:50%;background:var(--surface);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:all 0.2s;color:var(--text-dim);}
+.milestone-dot:hover .dot{border-color:var(--accent);color:var(--text);transform:scale(1.08);}
+.milestone-dot.active .dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 20px rgba(129,140,248,0.3);}
+.milestone-dot.has-content .dot{border-color:var(--tier1);}
+.milestone-dot.has-content.active .dot{background:var(--accent);border-color:var(--accent);}
+.milestone-dot .label{margin-top:8px;font-size:10px;font-weight:500;color:var(--text-muted);text-align:center;max-width:110px;line-height:1.35;transition:color 0.2s;}
+.milestone-dot:hover .label,.milestone-dot.active .label{color:var(--text);}
+.completion-bar{display:flex;gap:3px;margin-top:5px;}
+.completion-pip{width:8px;height:3px;border-radius:2px;background:var(--border);}
+.completion-pip.filled{background:var(--accent);}
+
+/* ── CONTENT AREA ── */
+.content-area{padding:20px 40px 60px;}
+.milestone-header{display:flex;align-items:center;gap:12px;}
+.milestone-header .number{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0;}
+.milestone-header h2{font-size:18px;font-weight:700;letter-spacing:-0.3px;}
+
+/* ── CARD SECTION (Intel / Interaction / Watch For) ── */
+.card-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:16px;overflow:hidden;}
+.card-section-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text);}
+.card-section-header .icon{font-size:14px;opacity:0.7;}
+.card-section-header .card-count{margin-left:auto;font-size:11px;font-weight:500;color:var(--text-muted);}
+
+/* ── BULLET MATRIX TABLE ── */
+.bullet-matrix{width:100%;border-collapse:collapse;}
+.bullet-matrix thead th{padding:8px 12px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;border-bottom:1px solid var(--border);background:var(--surface-raised);}
+.bullet-matrix th.col-text{text-align:left;color:var(--text-dim);width:auto;}
+.bullet-matrix th.col-index{text-align:left;color:var(--text-muted);width:90px;}
+.bullet-matrix th.col-tier{text-align:center;width:90px;}
+.bullet-matrix th.col-tier[data-t="1"]{color:var(--tier1);}
+.bullet-matrix th.col-tier[data-t="2"]{color:var(--tier2);}
+.bullet-matrix th.col-tier[data-t="3"]{color:var(--tier3);}
+.bullet-matrix th.col-tier[data-t="4"]{color:var(--tier4);}
+.bullet-matrix th.col-actions{width:40px;}
+
+.bullet-matrix tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+.bullet-matrix tbody tr:last-child{border-bottom:none;}
+.bullet-matrix tbody tr:hover{background:var(--surface-raised);}
+.bullet-matrix td{padding:6px 12px;vertical-align:middle;}
+.bullet-matrix td.td-index{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);white-space:nowrap;}
+.bullet-matrix td.td-text{padding:6px 8px;}
+.bullet-matrix td.td-check{text-align:center;}
+.bullet-matrix td.td-actions{text-align:center;}
+
+/* ── BULLET TEXT INPUT ── */
+.bullet-input{width:100%;background:transparent;border:1px solid transparent;border-radius:var(--radius);padding:6px 8px;font-family:'DM Sans',sans-serif;font-size:12.5px;line-height:1.5;color:var(--text);transition:all 0.15s;resize:none;overflow:hidden;}
+.bullet-input:hover{border-color:var(--border);}
+.bullet-input:focus{outline:none;border-color:var(--accent);background:var(--surface-raised);}
+.bullet-input::placeholder{color:var(--text-muted);font-style:italic;}
+.bullet-input.empty{border-color:var(--border);border-style:dashed;background:var(--surface-raised);}
+
+/* ── CUSTOM CHECKBOXES ── */
+.chk{width:22px;height:22px;border-radius:5px;border:2px solid var(--border);background:var(--surface-raised);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+.chk:hover{border-color:var(--border-light);transform:scale(1.08);}
+.chk.on{border-color:transparent;}
+.chk.on::after{content:'✓';font-size:13px;font-weight:700;color:#fff;}
+.chk.on[data-t="1"]{background:var(--tier1);}
+.chk.on[data-t="2"]{background:var(--tier2);}
+.chk.on[data-t="3"]{background:var(--tier3);}
+.chk.on[data-t="4"]{background:var(--tier4);}
+/* Watch For uses a warning style when checked */
+.card-section.watch-for .chk.on[data-t="1"]{background:var(--tier1);}
+.card-section.watch-for .chk.on[data-t="2"]{background:var(--tier2);}
+.card-section.watch-for .chk.on[data-t="3"]{background:var(--tier3);}
+.card-section.watch-for .chk.on[data-t="4"]{background:var(--tier4);}
+
+/* ── ADD CUSTOM ROW ── */
+.add-custom-row{padding:8px 16px;border-top:1px solid var(--border);}
+.add-custom-btn{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--accent);background:transparent;border:1px dashed var(--accent-border);border-radius:var(--radius);padding:5px 12px;cursor:pointer;transition:all 0.15s;}
+.add-custom-btn:hover{background:var(--accent-bg);}
+.add-custom-btn.disabled{opacity:0.35;pointer-events:none;}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:60px 40px;color:var(--text-dim);}
+.empty-state .icon{font-size:40px;margin-bottom:12px;opacity:0.4;}
+.empty-state h3{font-size:16px;font-weight:600;margin-bottom:6px;color:var(--text);}
+.empty-state p{font-size:13px;max-width:480px;margin:0 auto;line-height:1.6;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface-raised);border:1px solid var(--border-light);padding:10px 18px;border-radius:var(--radius);font-size:13px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,0.4);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:100;}
+.toast.show{transform:translateY(0);opacity:1;}
+#importInput{display:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .header,.timeline-container,.content-area,.nav-bar,.legend,.progress-bar-container{padding-left:16px;padding-right:16px;}
+  .bullet-matrix th.col-tier,.bullet-matrix td.td-check{width:56px;padding:6px 4px;}
+  .bullet-matrix th.col-index,.bullet-matrix td.td-index{width:70px;font-size:9px;}
+  .chk{width:20px;height:20px;}
+}
+@media(max-width:700px){
+  .bullet-matrix th.col-index,.bullet-matrix td.td-index{display:none;}
+  .bullet-matrix th.col-tier,.bullet-matrix td.td-check{width:44px;padding:6px 2px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Protection Plan Sales Performance Map</h1>
+    <p>Reference Model &mdash; Behavioral Benchmark Configuration</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="importData()">Import</button>
+    <button class="btn btn-accent" onclick="exportData()">Export</button>
+    <input type="file" id="importInput" accept=".json" onchange="handleImport(event)">
+  </div>
+</div>
+
+<div class="nav-bar">
+  <a class="nav-link active" href="reference.html">Reference Model</a>
+  <a class="nav-link" href="assess.html">Individual Assessments</a>
+  <a class="nav-link" href="library.html">Training Library</a>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--tier1)"></div>Tier 1 — Expert (Albert)</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--tier2)"></div>Tier 2 — Competent</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--tier3)"></div>Tier 3 — Developing</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--tier4)"></div>Tier 4 — Avoidant (Andrea)</div>
+</div>
+
+<div class="progress-bar-container">
+  <span class="progress-text" id="progressText">0 / 105 behaviors defined</span>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<div class="timeline-container">
+  <div class="timeline-strip" id="timeline"><div class="timeline-track"></div></div>
+</div>
+
+<div class="content-area" id="content">
+  <div class="empty-state">
+    <div class="icon">&#9679;</div>
+    <h3>Select a Milestone</h3>
+    <p>Click any milestone above to configure the behavioral checkpoints for each archetype tier.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// CONSTANTS
+// ══════════════════════════════════════════════
+const MS = [
+  {id:1, name:"Greeting & Rapport"},
+  {id:2, name:"Discovery & Lifestyle"},
+  {id:3, name:"Product Experience"},
+  {id:4, name:"Protection Discussion"},
+  {id:5, name:"Objection Handling"},
+  {id:6, name:"Close"},
+  {id:7, name:"Delivery & Follow-Up"}
+];
+
+const TIERS = [
+  {id:1, name:"Expert", sub:"Albert"},
+  {id:2, name:"Competent", sub:"Solid performer"},
+  {id:3, name:"Developing", sub:"Needs coaching"},
+  {id:4, name:"Avoidant", sub:"Andrea"}
+];
+
+const CARD_TYPES = [
+  {key:"intel",    label:"Intel Gathered",  icon:"&#128065;", desc:"What to observe"},
+  {key:"interaction", label:"Interaction / Dialogue", icon:"&#128172;", desc:"What to say/do"},
+  {key:"watchFor", label:"Watch For",       icon:"&#9888;",   desc:"Anti-patterns to flag"}
+];
+
+const BULLETS_PER_CARD = 5;
+
+// ── STATE ──
+let refData = {};
+let activeMs = null;
+
+// ══════════════════════════════════════════════
+// DEFAULT CHECK PATTERNS
+// ══════════════════════════════════════════════
+function defaultChecks(cardKey, bulletIdx) {
+  // bulletIdx is 0-based (0..4)
+  if (cardKey === 'watchFor') {
+    // Inverted: Expert=0/5, Competent=1/5, Developing=3/5, Avoidant=5/5
+    return {
+      1: false,
+      2: bulletIdx >= 4,
+      3: bulletIdx >= 2,
+      4: true
+    };
+  }
+  // Intel & Interaction: Expert=5/5, Competent=4/5, Developing=2/5, Avoidant=0/5
+  return {
+    1: true,
+    2: bulletIdx <= 3,
+    3: bulletIdx <= 1,
+    4: false
+  };
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+function init() {
+  MS.forEach(m => {
+    if (!refData[m.id]) {
+      refData[m.id] = {};
+      CARD_TYPES.forEach(ct => {
+        refData[m.id][ct.key] = [];
+        for (let i = 0; i < BULLETS_PER_CARD; i++) {
+          refData[m.id][ct.key].push({
+            id: makeBulletId(m.id, ct.key, i + 1),
+            text: "",
+            checks: defaultChecks(ct.key, i),
+            custom: false
+          });
+        }
+      });
+    }
+  });
+  renderTimeline();
+  updateProgress();
+}
+
+function makeBulletId(msId, cardKey, num) {
+  const cardCode = {intel:'INTEL', interaction:'INTER', watchFor:'WATCH'}[cardKey];
+  return `M${msId}-${cardCode}-${num}`;
+}
+
+// ══════════════════════════════════════════════
+// TIMELINE
+// ══════════════════════════════════════════════
+function renderTimeline() {
+  const el = document.getElementById('timeline');
+  let h = '<div class="timeline-track"></div>';
+  MS.forEach(m => {
+    const act = activeMs === m.id;
+    const has = hasContent(m.id);
+    const pips = CARD_TYPES.map(ct => {
+      const filled = refData[m.id]?.[ct.key]?.some(b => b.text.trim());
+      return `<div class="completion-pip ${filled ? 'filled' : ''}"></div>`;
+    }).join('');
+    h += `<div class="milestone-dot ${act?'active':''} ${has?'has-content':''}" onclick="selectMilestone(${m.id})">
+      <div class="dot">${m.id}</div>
+      <div class="label">${m.name}</div>
+      <div class="completion-bar">${pips}</div>
+    </div>`;
+  });
+  el.innerHTML = h;
+}
+
+function hasContent(msId) {
+  const d = refData[msId];
+  if (!d) return false;
+  return CARD_TYPES.some(ct => d[ct.key]?.some(b => b.text.trim()));
+}
+
+function selectMilestone(id) {
+  activeMs = id;
+  renderTimeline();
+  renderContent();
+}
+
+// ══════════════════════════════════════════════
+// CONTENT
+// ══════════════════════════════════════════════
+function renderContent() {
+  const el = document.getElementById('content');
+  if (!activeMs) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">&#9679;</div><h3>Select a Milestone</h3><p>Click any milestone above to configure the behavioral checkpoints for each archetype tier.</p></div>';
+    return;
+  }
+  const m = MS.find(x => x.id === activeMs);
+  const prev = activeMs > 1 ? `<button class="btn btn-sm" onclick="selectMilestone(${activeMs-1})">&larr; Prev</button>` : '';
+  const next = activeMs < MS.length ? `<button class="btn btn-sm" onclick="selectMilestone(${activeMs+1})">Next &rarr;</button>` : '';
+
+  let h = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+    <div class="milestone-header"><div class="number">${m.id}</div><h2>${m.name}</h2></div>
+    <div style="display:flex;gap:6px;">${prev}${next}</div>
+  </div>`;
+
+  CARD_TYPES.forEach(ct => {
+    h += renderCardSection(m.id, ct);
+  });
+
+  el.innerHTML = h;
+  autoResizeAll();
+}
+
+function renderCardSection(msId, ct) {
+  const bullets = refData[msId][ct.key];
+  const filled = bullets.filter(b => b.text.trim()).length;
+  const isWatch = ct.key === 'watchFor';
+  const customCount = bullets.filter(b => b.custom).length;
+  const canAdd = customCount < 1;
+
+  let h = `<div class="card-section ${isWatch ? 'watch-for' : ''}">
+    <div class="card-section-header">
+      <span class="icon">${ct.icon}</span> ${ct.label}
+      <span style="font-size:11px;font-weight:400;color:var(--text-muted);margin-left:4px;">— ${ct.desc}</span>
+      <span class="card-count">${filled}/${bullets.length} defined</span>
+    </div>
+    <table class="bullet-matrix"><thead><tr>
+      <th class="col-index">Index</th>
+      <th class="col-text">Behavior</th>
+      ${TIERS.map(t => `<th class="col-tier" data-t="${t.id}">${t.name}</th>`).join('')}
+      <th class="col-actions"></th>
+    </tr></thead><tbody>`;
+
+  bullets.forEach((b, i) => {
+    const isEmpty = !b.text.trim();
+    h += `<tr>
+      <td class="td-index">${b.id}</td>
+      <td class="td-text">
+        <textarea class="bullet-input ${isEmpty?'empty':''}" placeholder="Describe observable behavior…"
+          oninput="updateBulletText(${msId},'${ct.key}',${i},this.value);autoResize(this)"
+          onfocus="this.classList.remove('empty')"
+          onblur="if(!this.value.trim())this.classList.add('empty')"
+        >${esc(b.text)}</textarea>
+      </td>
+      ${TIERS.map(t => `<td class="td-check">
+        <div class="chk ${b.checks[t.id]?'on':''}" data-t="${t.id}"
+          onclick="toggleCheck(${msId},'${ct.key}',${i},${t.id})"></div>
+      </td>`).join('')}
+      <td class="td-actions">${b.custom ? `<button class="btn-ghost" style="font-size:14px;padding:2px 4px;color:var(--tier4);" onclick="removeCustomBullet(${msId},'${ct.key}',${i})" title="Remove custom bullet">&times;</button>` : ''}</td>
+    </tr>`;
+  });
+
+  h += `</tbody></table>`;
+  h += `<div class="add-custom-row">
+    <button class="add-custom-btn ${canAdd?'':'disabled'}" onclick="addCustomBullet(${msId},'${ct.key}')">+ Add Custom Behavior${canAdd?'':' (limit 1)'}</button>
+  </div>`;
+  h += `</div>`;
+  return h;
+}
+
+// ══════════════════════════════════════════════
+// DATA UPDATES
+// ══════════════════════════════════════════════
+function updateBulletText(msId, cardKey, idx, val) {
+  refData[msId][cardKey][idx].text = val;
+  updateProgress();
+  renderTimeline();
+}
+
+function toggleCheck(msId, cardKey, idx, tierId) {
+  const b = refData[msId][cardKey][idx];
+  b.checks[tierId] = !b.checks[tierId];
+  renderContent();
+}
+
+function addCustomBullet(msId, cardKey) {
+  const bullets = refData[msId][cardKey];
+  const customCount = bullets.filter(b => b.custom).length;
+  if (customCount >= 1) return;
+  const num = bullets.length + 1;
+  const isWatch = cardKey === 'watchFor';
+  bullets.push({
+    id: makeBulletId(msId, cardKey, num),
+    text: "",
+    checks: isWatch ? {1:false, 2:false, 3:false, 4:false} : {1:true, 2:false, 3:false, 4:false},
+    custom: true
+  });
+  renderContent();
+  updateProgress();
+}
+
+function removeCustomBullet(msId, cardKey, idx) {
+  const b = refData[msId][cardKey][idx];
+  if (!b.custom) return;
+  if (!confirm('Remove this custom behavior?')) return;
+  refData[msId][cardKey].splice(idx, 1);
+  // Reindex remaining bullets
+  refData[msId][cardKey].forEach((b, i) => {
+    b.id = makeBulletId(msId, cardKey, i + 1);
+  });
+  renderContent();
+  updateProgress();
+  showToast('Custom behavior removed');
+}
+
+// ══════════════════════════════════════════════
+// PROGRESS
+// ══════════════════════════════════════════════
+function updateProgress() {
+  let filled = 0, total = 0;
+  MS.forEach(m => {
+    CARD_TYPES.forEach(ct => {
+      const bullets = refData[m.id]?.[ct.key] || [];
+      bullets.forEach(b => {
+        total++;
+        if (b.text.trim()) filled++;
+      });
+    });
+  });
+  const pct = total > 0 ? Math.round(filled / total * 100) : 0;
+  document.getElementById('progressText').textContent = `${filled} / ${total} behaviors defined`;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+// ══════════════════════════════════════════════
+// AUTO-RESIZE TEXTAREAS
+// ══════════════════════════════════════════════
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+function autoResizeAll() {
+  document.querySelectorAll('.bullet-input').forEach(el => {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  });
+}
+
+// ══════════════════════════════════════════════
+// EXPORT / IMPORT
+// ══════════════════════════════════════════════
+function exportData() {
+  const payload = {
+    version: 4,
+    page: "reference",
+    exportDate: new Date().toISOString(),
+    milestones: MS,
+    refData
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'reference_model_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Reference model exported');
+}
+
+function importData() { document.getElementById('importInput').click(); }
+
+function handleImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const d = JSON.parse(e.target.result);
+      if (d.refData) {
+        // V4 format
+        if (d.version >= 4) {
+          refData = d.refData;
+        }
+        // V3 format — import as empty structure (text content was free-form, not checkbox)
+        else if (d.version >= 1) {
+          showToast('V3 data detected — structure imported, review content');
+          // Keep current structure, don't overwrite
+        }
+        activeMs = null;
+        renderTimeline();
+        updateProgress();
+        renderContent();
+        showToast('Data imported');
+      }
+    } catch(err) {
+      showToast('Import failed — invalid file');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ══════════════════════════════════════════════
+// UTILITY
+// ══════════════════════════════════════════════
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+
+// ── BOOT ──
+init();
+</script>
+</body>
+</html>
