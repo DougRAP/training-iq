@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Now — Protection Plan Sales Performance Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-raised: #22262f;
+  --surface-hover: #2a2e3a;
+  --border: #2e3340;
+  --border-light: #3a3f4d;
+  --text: #e8eaf0;
+  --text-dim: #8b90a0;
+  --text-muted: #5a5f70;
+  --tier1: #22c55e; --tier1-bg: rgba(34,197,94,0.08); --tier1-border: rgba(34,197,94,0.25);
+  --tier2: #3b82f6; --tier2-bg: rgba(59,130,246,0.08); --tier2-border: rgba(59,130,246,0.25);
+  --tier3: #f59e0b; --tier3-bg: rgba(245,158,11,0.08); --tier3-border: rgba(245,158,11,0.25);
+  --tier4: #ef4444; --tier4-bg: rgba(239,68,68,0.08); --tier4-border: rgba(239,68,68,0.25);
+  --accent: #818cf8; --accent-bg: rgba(129,140,248,0.08); --accent-border: rgba(129,140,248,0.25);
+  --radius: 8px; --radius-lg: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+::-webkit-scrollbar { height: 6px; width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── HEADER ── */
+.header { padding: 20px 40px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.header-left h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+.header-left p { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+/* ── NAV ── */
+.nav-bar { display: flex; gap: 0; border-bottom: 1px solid var(--border); padding: 0 40px; }
+.nav-link { padding: 12px 24px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; text-decoration: none; }
+.nav-link:hover { color: var(--text-dim); }
+.nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── ARTICLE ── */
+.article-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+}
+
+/* Hero */
+.article-hero {
+  margin-bottom: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+.article-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.article-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.article-subtitle {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.article-byline {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Prose */
+.article-body h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text);
+  margin-top: 52px;
+  margin-bottom: 12px;
+  padding-top: 12px;
+}
+.article-body h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 36px;
+  margin-bottom: 10px;
+  letter-spacing: -0.2px;
+}
+.article-body p {
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+}
+.article-body p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.article-body p em {
+  color: var(--text);
+}
+
+/* Lists */
+.article-body ul, .article-body ol {
+  margin-bottom: 18px;
+  padding-left: 20px;
+}
+.article-body li {
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.article-body li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.article-body ol {
+  list-style: none;
+  counter-reset: steps;
+  padding-left: 0;
+}
+.article-body ol li {
+  counter-increment: steps;
+  padding-left: 32px;
+  position: relative;
+}
+.article-body ol li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 3px;
+}
+
+/* Separator */
+.article-body hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 44px 0;
+}
+
+/* Callout */
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 28px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+.callout strong {
+  color: var(--text);
+}
+
+/* Tables */
+.article-body .table-wrap {
+  overflow-x: auto;
+  margin: 24px 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.article-body thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border);
+}
+.article-body tbody td {
+  padding: 12px 16px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.article-body tbody tr:last-child td { border-bottom: none; }
+.article-body tbody td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+
+/* Archetype table coloring */
+.arch-row-expert td:first-child { color: var(--tier1); }
+.arch-row-competent td:first-child { color: var(--tier2); }
+.arch-row-developing td:first-child { color: var(--tier3); }
+.arch-row-avoidant td:first-child { color: var(--tier4); }
+
+/* Stat callout */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 28px 0;
+}
+.stat-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-align: center;
+}
+.stat-block .stat-num {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--accent);
+}
+.stat-block .stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.stat-block .stat-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  line-height: 1.5;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* Milestone pills */
+.milestone-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.milestone-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+.milestone-list li::before { display: none; }
+.ms-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.milestone-list li strong { color: var(--text); }
+
+/* Category cards */
+.behavior-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+.behavior-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+.behavior-card .bc-icon { font-size: 20px; margin-bottom: 8px; }
+.behavior-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.behavior-card p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* Big number */
+.big-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Footnotes */
+.footnotes {
+  margin-top: 52px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.footnotes h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+}
+.footnotes ol {
+  list-style: decimal;
+  padding-left: 20px;
+  counter-reset: none;
+}
+.footnotes ol li {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  padding-left: 0;
+}
+.footnotes ol li::before { display: none; }
+.footnotes ol li a {
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
+}
+.footnotes ol li a:hover { text-decoration: underline; }
+
+/* Sup refs */
+sup a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+}
+sup a:hover { text-decoration: underline; }
+
+/* Closing */
+.article-close {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.article-close p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.article-close a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.article-close a:hover { text-decoration: underline; }
+
+/* Progress bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 200;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .header, .nav-bar { padding-left: 16px; padding-right: 16px; }
+  .article-container { padding: 32px 20px 60px; }
+  .article-title { font-size: 30px; }
+  .article-subtitle { font-size: 18px; }
+  .article-body h2 { font-size: 23px; }
+  .stat-row { grid-template-columns: 1fr; }
+  .behavior-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Protection Plan Sales Performance Map</h1>
+    <p>Why Now &mdash; The Science Behind RAP TrainingIQ</p>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="reference.html">Reference Model</a>
+  <a class="nav-link" href="assess.html">Individual Assessments</a>
+  <a class="nav-link" href="library.html">Training Library</a>
+  <a class="nav-link active" href="whitepaper.html">RAP Whitepaper - Why Now</a>
+</div>
+
+<div class="article-container">
+  <div class="article-hero">
+    <div class="article-kicker">White Paper &mdash; Risk Assurance Partners</div>
+    <h1 class="article-title">A New Approach to Protection Plan Sales Training</h1>
+    <p class="article-subtitle">Closing the Performance Gap That Has Defined Furniture Retail for Four Decades</p>
+    <p class="article-byline">RAP TrainingIQ &mdash; 2026</p>
+  </div>
+
+  <div class="article-body">
+
+    <!-- ═══ EXECUTIVE SUMMARY ═══ -->
+    <h2>Executive Summary</h2>
+    <p>The U.S. furniture market exceeds $195 billion in annual revenue, yet the industry operates on razor-thin net margins of 2–6%. In this environment, protection plan attachment is one of the highest-margin revenue opportunities available to dealers — plans that can represent pure incremental profit on every transaction. Despite this, average protection plan attachment rates have barely moved in forty years, and wide performance gaps between associates on the same floor remain the norm rather than the exception.<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+
+    <p>RAP TrainingIQ addresses this problem with a structured, observation-based coaching system that breaks the furniture protection plan sales interaction into <strong>7 observable milestones</strong>, classifies each associate by <strong>behavioral archetype</strong>, identifies specific skill gaps using <strong>binary scoring</strong>, and prescribes <strong>indexed training materials</strong> matched to each gap. This white paper presents the business case for this approach, grounded in industry data and training research.</p>
+
+    <hr>
+
+    <!-- ═══ THE OPPORTUNITY ═══ -->
+    <h2>The Opportunity: Why Protection Plans Matter More Than Ever</h2>
+
+    <h3>Thin Margins, High Stakes</h3>
+    <p>The average furniture store operates at roughly a 40% gross margin, but after overhead — showroom rent, delivery logistics, credit card fees, staffing, and floor-sample damage — net profit typically falls to 3–6%. Some industry analyses place the average net margin even lower, around 2.4%. At these levels, the difference between a profitable year and a break-even one can come down to ancillary revenue streams.<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+
+    <p>Protection plans are the most significant of those streams. Retailers typically price protection at 10–15% of the furniture's retail value — a $2,000 sectional might carry a $200–$300 plan. The economics are compelling: protection plans carry margins far exceeding the core furniture transaction because the plan cost to the retailer is a fraction of the retail price, with the retailer adding their own profit margin on top.</p>
+
+    <p>The more important difference is what actually survives as profit. A typical furniture ticket might generate around 40% gross margin, but by the time rent, delivery, warehousing, damage, credit card fees, marketing, and labor are paid, only about 5% of the original sale shows up as EBIT — roughly 12–13% of the furniture margin that started the journey.</p>
+
+    <p>A protection plan behaves like a different business running on the same ticket. Many dealers see 75–80% gross margin on protection. If roughly 20% of plan revenue is paid out as sales commission and virtually no additional operating expense is incurred, about 64% of the plan revenue — roughly 80% of the margin — can fall straight into EBIT.</p>
+
+    <p>At just 10% protection share of sales, the math flips who actually funds the profit on the ticket. On a $1,000 transaction with $900 in furniture and $100 in protection, 5% furniture EBIT produces about $45 of profit, while 64% protection EBIT produces about $64. Protection is only 10% of the revenue, but it can drive nearly 60% of the EBIT on the same sale.</p>
+
+    <div class="stat-row">
+      <div class="stat-block"><div class="stat-num">~12%</div><div class="stat-label">Furniture margin that survives as EBIT</div><div class="stat-sub">Inventory, delivery, rent, damage, and discounts consume the rest.</div></div>
+      <div class="stat-block"><div class="stat-num">~80%</div><div class="stat-label">Protection margin that lands in EBIT</div><div class="stat-sub">Idea, not inventory — after comp, most of the plan still hits the bottom line.</div></div>
+      <div class="stat-block"><div class="stat-num">10% → ~60%</div><div class="stat-label">How much of EBIT protection can fund</div><div class="stat-sub">At just 10% of sales, protection can generate nearly 60% of ticket-level EBIT.</div></div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-block"><div class="stat-num">$23B</div><div class="stat-label">Annual U.S. furniture warranty &amp; protection revenue</div></div>
+      <div class="stat-block"><div class="stat-num">~12%</div><div class="stat-label">Protection revenue as share of total furniture sales</div></div>
+      <div class="stat-block"><div class="stat-num">2–6%</div><div class="stat-label">Typical net margin for furniture retailers</div></div>
+    </div>
+
+    <h3>Consumer Demand Exists</h3>
+    <p>The demand side is equally strong. Research shows that <strong>70% of shoppers trust products more</strong> when they include extended coverage, and retailers offering robust protection programs see up to <strong>16.5% higher customer retention</strong>. With 67% of furniture damage occurring within the first three years of purchase — exactly when most plans provide their strongest coverage — the value proposition for consumers is real.<sup><a href="#fn7">7</a><a href="#fn6">6</a></sup></p>
+
+    <div class="callout">The problem is not that customers don't want protection. The problem is that too many associates don't know how to sell it.</div>
+
+    <hr>
+
+    <!-- ═══ THE PROBLEM ═══ -->
+    <h2>The Problem: Four Decades of Stagnation</h2>
+
+    <h3>The Performance Gap No One Explains</h3>
+    <p>Here is a question the furniture industry, its dealers, and its protection plan vendors have habitually ignored: <em>Why do different sales associates, each selling the same merchandise to the same customers in the same store, produce wildly different protection plan results?</em><sup><a href="#fn8">8</a></sup></p>
+
+    <p>In a recent protection sales contest with substantial bonuses at stake, performance at a single store ranged from 19% of furniture sales down to 5%, with a mean of just 6.5%. This is not an isolated case. It reflects a systemic pattern where a small number of top performers drive the majority of results while most associates underperform relative to the opportunity.<sup><a href="#fn8">8</a></sup></p>
+
+    <p>This mirrors broader sales research. Objective Management Group's analysis of 318 sales teams found that <strong>30% of teams relied on a single salesperson for more than half of their revenue</strong>, and on average, top producers generate 10x more revenue than bottom producers. McKinsey's analysis of nearly 500 B2B companies found that top-quartile sales organizations generate approximately 2.5x higher gross margin than bottom-quartile counterparts for every dollar invested in sales.<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
+
+    <div class="callout">The revenue is not being left on the table by accident. It is being left on the table because training has failed to close the gap between what top performers do naturally and what everyone else does by default.</div>
+
+    <h3>Why Traditional Training Fails</h3>
+    <p>Most furniture protection plan training follows a predictable pattern: teach the associate about the furniture first, then train them to pitch the protection plan at the end of the sale. This creates a fundamental structural problem. The associate learns to treat protection as an add-on — something bolted onto the transaction at the last minute, easy to skip when the customer hesitates, and disconnected from every conversation that preceded it.<sup><a href="#fn8">8</a></sup></p>
+
+    <p>Compounding this structural flaw are the documented failures of training delivery itself:</p>
+
+    <ul>
+      <li><strong>The Forgetting Curve is devastating.</strong> Gartner research found that B2B sales reps forget 70% of the information they learn within one week of training and 87% within one month. A Xerox study confirmed the same 87% loss within 30 days. Broader research on the Ebbinghaus Forgetting Curve shows that 84–90% of information is lost within 90 days unless reinforced.<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></li>
+      <li><strong>Training without follow-through produces nothing.</strong> Organizations that actively measure training ROI and pair it with ongoing coaching see 24% higher profit margins than those that do not. Training alone yields limited gains, but paired with coaching, improvement jumps dramatically. Most furniture operations do neither.<sup><a href="#fn15">15</a></sup></li>
+      <li><strong>Trainer bias creates a closed loop.</strong> When training is delivered by former sales associates and sales managers, the trainers' own experiences and biases get baked in — creating a confirmation bias loop that continues to push the same failed approach.<sup><a href="#fn8">8</a></sup></li>
+      <li><strong>Generic programs ignore individual gaps.</strong> Traditional one-size-fits-all training presents universal "best practices" without considering the specific skills, weaknesses, or behavioral patterns of each associate. The result: limited adoption, quick regression to old habits, and minimal return on investment.<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></li>
+    </ul>
+
+    <hr>
+
+    <!-- ═══ THE SOLUTION ═══ -->
+    <h2>The Solution: RAP TrainingIQ</h2>
+    <p>RAP TrainingIQ takes a fundamentally different approach. Instead of treating protection as a separate conversation that happens after the furniture is sold, the system treats it as a thread woven into every stage of the customer interaction — from the first handshake to delivery follow-up.<sup><a href="#fn8">8</a></sup></p>
+    <p>This is not a theory. It is how the top-performing associates already work. RAP TrainingIQ makes that process <strong>visible</strong>, <strong>measurable</strong>, and <strong>teachable</strong>.</p>
+
+    <h3>The Four Behavioral Archetypes</h3>
+    <p>Every sales associate falls into one of four behavioral profiles based on a single objective number — their protection plan attachment rate (protection retail sales ÷ furniture retail sales). These are not permanent labels. They are diagnostic starting points that tell managers exactly where to focus.<sup><a href="#fn8">8</a></sup></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Archetype</th><th>Attachment Rate</th><th>Behavioral Profile</th></tr></thead>
+        <tbody>
+          <tr class="arch-row-expert"><td>Expert</td><td>≥12%</td><td>Weaves protection into conversation from the first greeting. Reads lifestyle cues early and connects them to protection naturally. By the formal discussion, the customer has mentally included the plan.</td></tr>
+          <tr class="arch-row-competent"><td>Competent</td><td>≥10%</td><td>Gathers good intel but misses opportunities to connect observations to protection earlier. Effective but leaves value on the table.</td></tr>
+          <tr class="arch-row-developing"><td>Developing</td><td>≥7%</td><td>Mentions protection generically without anchoring it to customer-specific information. Conversations feel scripted rather than natural.</td></tr>
+          <tr class="arch-row-avoidant"><td>Avoidant</td><td>&lt;7%</td><td>Treats protection as an afterthought or skips it entirely. Rarely gathers the lifestyle intel that would make a protection conversation feel organic.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>These archetypes are diagnostically powerful because they don't just tell you <em>that</em> someone is underperforming — they tell you <em>why</em>. An Avoidant isn't simply "bad at selling plans." They are missing specific observable behaviors at specific points in the customer journey, and those gaps are measurable and fixable.<sup><a href="#fn8">8</a></sup></p>
+
+    <h3>The 7-Milestone Framework</h3>
+    <p>RAP TrainingIQ maps the customer interaction across seven milestones:</p>
+
+    <ol class="milestone-list">
+      <li><span class="ms-num">1</span><strong>Greeting &amp; Rapport</strong> — First impressions, initial observation of customer context</li>
+      <li><span class="ms-num">2</span><strong>Discovery &amp; Lifestyle</strong> — Understanding the customer's life, needs, and furniture history</li>
+      <li><span class="ms-num">3</span><strong>Product Experience</strong> — Hands-on engagement with the furniture, connecting features to lifestyle</li>
+      <li><span class="ms-num">4</span><strong>Protection Discussion</strong> — The formal protection conversation, built on intel from earlier milestones</li>
+      <li><span class="ms-num">5</span><strong>Objection Handling</strong> — Addressing hesitation with customer-specific responses</li>
+      <li><span class="ms-num">6</span><strong>Close</strong> — Completing the transaction with protection naturally included</li>
+      <li><span class="ms-num">7</span><strong>Delivery &amp; Follow-Up</strong> — Reinforcing the purchase decision and protection value post-sale</li>
+    </ol>
+
+    <p>The first three milestones are where most training programs fail entirely. Traditional programs ignore these stages because they don't appear to be "about" protection. But in this model, they are where the foundation is built. The intel an associate gathers during Discovery directly feeds the protection conversation three milestones later. Miss it early, and there is nothing to work with later.<sup><a href="#fn8">8</a></sup></p>
+
+    <h3>Three Categories of Observable Behavior</h3>
+    <p>At each milestone, RAP TrainingIQ defines three categories of behavior:<sup><a href="#fn8">8</a></sup></p>
+
+    <div class="behavior-cards">
+      <div class="behavior-card">
+        <div class="bc-icon">&#128065;</div>
+        <h4>Intel — What to Observe</h4>
+        <p>The things a skilled associate notices and mentally files. Recognizing that a couple brought children. Learning the customer is replacing a pet-damaged sofa. Intel is the raw material that makes everything else work.</p>
+      </div>
+      <div class="behavior-card">
+        <div class="bc-icon">&#128172;</div>
+        <h4>Interaction — What to Say &amp; Do</h4>
+        <p>The specific actions and dialogue that translate observations into results. If the intel says the customer chose a light fabric and has an active household, the interaction weaves that into conversation naturally.</p>
+      </div>
+      <div class="behavior-card">
+        <div class="bc-icon">&#9888;</div>
+        <h4>Watch For — What Not to Do</h4>
+        <p>Anti-patterns that signal regression to old habits. Waiting until the close to mention protection. Skipping it when a customer seems price-sensitive. Using jargon instead of connecting to the customer's situation.</p>
+      </div>
+    </div>
+
+    <p>Together, this creates a matrix of 7 milestones × 3 categories × 5 behaviors = <span class="big-num">105</span> discrete, observable behavioral checkpoints mapped across all four performance archetypes.</p>
+
+    <hr>
+
+    <!-- ═══ SCORING ═══ -->
+    <h2>The Scoring System: From Subjectivity to Structure</h2>
+
+    <h3>Why Checklists Work</h3>
+    <p>Research on observation-based assessment tools consistently demonstrates that structured checklists dramatically improve consistency and reliability. Studies on coaching observation tools have achieved interclass correlation coefficients (ICC) of 0.81, indicating strong agreement among independent raters. Research on educator evaluation systems confirms that when measures of inter-rater agreement are high, evaluators can be more confident that their scores are consistent and fair — reflecting true strengths and weaknesses rather than individual rater opinion.<sup><a href="#fn18">18</a><a href="#fn19">19</a></sup></p>
+
+    <p>RAP TrainingIQ applies this principle to sales coaching. At each milestone, the training manager sees a set of defined behaviors — the same behaviors for every associate — and checks off which ones they observed.<sup><a href="#fn8">8</a></sup></p>
+
+    <h3>Binary Scoring Eliminates Ambiguity</h3>
+    <p>The system uses binary checkboxes rather than subjective rating scales. Checkboxes are pre-set based on the associate's archetype: an Expert starts with all behaviors expected, an Avoidant starts with none, and Competent and Developing associates fall between. The manager then adjusts based on what they actually observe on the sales floor.<sup><a href="#fn8">8</a></sup></p>
+
+    <p>This approach achieves three outcomes:</p>
+    <ul>
+      <li><strong>Speed.</strong> A manager can score an interaction in real time without writing paragraphs of observation notes.</li>
+      <li><strong>Consistency.</strong> Two different managers evaluating the same associate produce comparable results because they are looking at the same defined behaviors — not forming general impressions.</li>
+      <li><strong>Diagnostic precision.</strong> The specific unchecked boxes identify exactly which skills to train, not just that someone needs "improvement."</li>
+    </ul>
+
+    <h3>Milestone-Level Tier Derivation</h3>
+    <p>The system calculates a derived performance tier at each milestone based on how many behaviors were demonstrated. An associate might be classified as Avoidant overall at a 6% attachment rate, but actually perform at a Competent level during Greeting and Discovery — meaning their breakdown happens downstream at Protection Discussion or Objection Handling. This precision changes the training prescription entirely. Instead of generic "protection plan training," the manager knows <em>exactly</em> where in the customer journey the associate loses the thread.<sup><a href="#fn8">8</a></sup></p>
+
+    <hr>
+
+    <!-- ═══ PRESCRIPTIVE TRAINING ═══ -->
+    <h2>Prescriptive Training: Targeted, Not Generic</h2>
+
+    <h3>Why Targeted Training Outperforms</h3>
+    <p>Research consistently shows that competency-based, targeted training outperforms generic one-size-fits-all programs. One study documented a <strong>15% improvement in overall win rates</strong> attributable to targeted training aligned with specific competency gaps. Another reported a <strong>1,219% return on investment</strong> from custom training aligned with business goals, buyer personas, and specific skill deficiencies.<sup><a href="#fn20">20</a><a href="#fn16">16</a></sup></p>
+
+    <p>The logic is straightforward: if a rep's main obstacle is a specific skill gap, even a small improvement in that area produces outsized results. A generic program may never isolate that gap, resulting in slow or minimal progress.<sup><a href="#fn20">20</a></sup></p>
+
+    <p>Organizations adopting competency-based training models consistently see faster improvement because they treat root causes of underachievement rather than applying blanket solutions. Sales reps feel more engaged because the training directly applies to their challenges, which in turn improves morale, reduces turnover, and drives more predictable revenue growth.<sup><a href="#fn20">20</a></sup></p>
+
+    <h3>Three-Dimensional Indexing</h3>
+    <p>Every checkbox in RAP TrainingIQ carries a unique index — for example, <span class="big-num">M4-INTEL-2</span> refers to the second Intel behavior at Milestone 4 (Protection Discussion). The training library tags materials to these indices across three dimensions:<sup><a href="#fn8">8</a></sup></p>
+
+    <ul>
+      <li><strong>Level</strong> — Which archetype tier the material addresses</li>
+      <li><strong>Skill</strong> — Which milestone the material targets</li>
+      <li><strong>Sub-Skill</strong> — Which specific behavior the material develops</li>
+    </ul>
+
+    <p>When an associate is missing a specific behavior, the system identifies exactly which podcast, role-play exercise, PDF guide, quiz, or incentive addresses that gap. Instead of sending an underperforming associate through a generic "protection plan sales" course, the manager sends them an 8-minute podcast that specifically addresses the skill they are missing at the milestone where they are failing.<sup><a href="#fn8">8</a></sup></p>
+
+    <h3>Auto-Assignment</h3>
+    <p>Training materials can be auto-assigned to every associate whose archetype matches the material's index level. This eliminates the guesswork from training assignments and ensures that the right content reaches the right people without requiring the manager to manually match gaps to resources.</p>
+
+    <hr>
+
+    <!-- ═══ CLOSED LOOP ═══ -->
+    <h2>The Closed Loop: Observe, Score, Train, Reassess</h2>
+    <p>RAP TrainingIQ creates a continuous improvement cycle:</p>
+
+    <ol>
+      <li><strong>Classify</strong> — Enter the associate's protection attachment rate. The system auto-assigns a behavioral archetype and pre-populates expected behaviors.</li>
+      <li><strong>Observe</strong> — Walk the floor and watch the interaction at each milestone. Check off what you actually see.</li>
+      <li><strong>Diagnose</strong> — The system compares expected behaviors to observed behaviors and surfaces specific gaps — not "needs improvement," but "at Milestone 4, missing Intel #3 and Interaction #2."</li>
+      <li><strong>Prescribe</strong> — Matching training materials surface automatically, indexed to the exact gaps identified.</li>
+      <li><strong>Reassess</strong> — After training, re-observe and measure improvement at the behavior level.</li>
+    </ol>
+
+    <p>This cycle directly addresses the forgetting curve. Rather than relying on one-time training events that lose 87% of their content within a month, the system embeds ongoing coaching and reinforcement into the manager's workflow. Research confirms that training paired with coaching produces dramatically better results than training alone.<sup><a href="#fn12">12</a><a href="#fn21">21</a><a href="#fn15">15</a></sup></p>
+
+    <hr>
+
+    <!-- ═══ BUSINESS CASE ═══ -->
+    <h2>The Business Case</h2>
+
+    <h3>Revenue Impact</h3>
+    <p>Consider a furniture store with 10 associates averaging a 7% protection attachment rate on $500,000 in monthly furniture sales. That produces $35,000 in monthly protection revenue. If RAP TrainingIQ moves the team average from 7% to 10% — shifting the median associate from Developing to Competent — monthly protection revenue rises to $50,000, an incremental <strong>$15,000 per month</strong> or <strong>$180,000 per year</strong>. Given that protection plan revenue carries substantially higher margins than the core furniture transaction, a significant portion of that incremental revenue flows directly to the bottom line.</p>
+
+    <div class="stat-row">
+      <div class="stat-block"><div class="stat-num" style="color:var(--tier3);">$35K</div><div class="stat-label">Monthly protection revenue at 7% (Developing)</div></div>
+      <div class="stat-block"><div class="stat-num" style="color:var(--tier2);">$50K</div><div class="stat-label">Monthly protection revenue at 10% (Competent)</div></div>
+      <div class="stat-block"><div class="stat-num" style="color:var(--tier1);">+$180K</div><div class="stat-label">Annual incremental revenue from 3-point improvement</div></div>
+    </div>
+
+    <h3>Cost of Inaction</h3>
+    <p>The alternative is the status quo: continued investment in generic training programs where 87% of content is forgotten within a month, where managers coach from instinct rather than data, and where the gap between top and bottom performers remains unexplained and unaddressed. Companies with ineffective training programs experience turnover rates of <strong>45.5%</strong> compared to <strong>33.8%</strong> for those with effective programs — and in furniture retail, every departing associate takes their customer relationships, product knowledge, and ramp-up investment with them.<sup><a href="#fn22">22</a><a href="#fn13">13</a><a href="#fn12">12</a></sup></p>
+
+    <h3>What Makes This Different</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Traditional Approach</th><th>RAP TrainingIQ</th></tr></thead>
+        <tbody>
+          <tr><td>Protection taught as an add-on after the furniture sale</td><td>Protection woven into all 7 stages of the customer interaction</td></tr>
+          <tr><td>Subjective manager impressions</td><td>105 binary behavioral checkpoints with structured scoring</td></tr>
+          <tr><td>Generic training for all associates</td><td>Prescriptive training indexed to each associate's specific gaps</td></tr>
+          <tr><td>One-time training events</td><td>Continuous observe → score → train → reassess cycle</td></tr>
+          <tr><td>No way to measure behavior change</td><td>Milestone-level tier derivation tracks improvement at the skill level</td></tr>
+          <tr><td>Trainer bias reinforced through closed loops</td><td>Standardized behavioral definitions reduce evaluator subjectivity</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <!-- ═══ CONCLUSION ═══ -->
+    <h2>Conclusion: Making the Invisible Visible</h2>
+    <p>The associates who sell the most protection plans are not doing something mysterious. They are demonstrating specific, observable behaviors at specific points in the customer journey. They notice that the couple brought their children. They learn the customer is replacing a sofa damaged by a pet. They weave those observations into a natural conversation about protection — not as a pitch at the end, but as a thread through the entire interaction.<sup><a href="#fn8">8</a></sup></p>
+
+    <p>RAP TrainingIQ makes those behaviors visible and teachable for every associate on the floor. The archetypes provide a starting diagnosis. The milestones provide a map. The model behaviors provide a standard. The checkboxes provide measurement. And the indexed training materials provide a prescription.</p>
+
+    <p>The result is a system that turns protection plan training from an art practiced by a few into a process scalable across the entire team — closing the performance gap that has defined furniture retail for four decades.</p>
+
+    <!-- ═══ FOOTNOTES ═══ -->
+    <div class="footnotes">
+      <h3>References</h3>
+      <ol>
+        <li id="fn1"><a href="https://www.imarcgroup.com/united-states-furniture-market">U.S. Furniture Market Size, Share, Growth, Report 2034</a> — IMARC Group. U.S. furniture market reached USD 195.7B in 2025.</li>
+        <li id="fn2"><a href="https://www.surebright.com/case-study/hugsfurniture">Furniture extended warranty success: real revenue growth</a> — SureBright. Industry net profit margin averages around 2.4%.</li>
+        <li id="fn3"><a href="https://www.extend.com/post/furniture-protection-plans-what-they-are-and-what-consumers-want-from-them">Furniture Protection Plans: What They Are, and What Consumers Want</a> — Extend.</li>
+        <li id="fn4"><a href="https://asherfield.com/furniture-profit-margin-guide/">Furniture profit margin and markup guide</a> — Asherfield. Average ~40% gross, ~5% net margin.</li>
+        <li id="fn5"><a href="https://cashflowmike.com/what-is-a-good-net-profit-margin-benchmarks-by-industry/">What Is a Good Net Profit Margin? Benchmarks by Industry</a> — CashFlowMike. Retail: 2%–6%.</li>
+        <li id="fn6"><a href="https://www.vtfurnitureworks.com/uncategorized/furniture-protection-plans-are-they-worth-your-money-or-just-expensive-peace-of-mind/">Furniture Protection Plans: Are They Worth Your Money?</a> — VT Furniture Works. Plans priced at 10–15%.</li>
+        <li id="fn7"><a href="https://www.surebright.com/blog/furniture-warranties-a-comprehensive-guide-to-understanding-coverage-and-claims">The Complete Guide to Furniture Warranty &amp; Protection Plans</a> — SureBright.</li>
+        <li id="fn8">RAP TrainingIQ Overview — Risk Assurance Partners, internal documentation.</li>
+        <li id="fn9"><a href="https://www.objectivemanagement.com/research-blog/research/the-roi-of-sales-training/">The ROI of Sales Training: What the Data Really Shows</a> — Objective Management Group.</li>
+        <li id="fn10"><a href="https://www.worklytics.co/blog/sales-productivity-analytics-how-to-optimize-performance-and-boost-revenue">Sales Productivity Analytics</a> — Worklytics.</li>
+        <li id="fn11"><a href="https://www.ardentlearning.com/blog/what-is-the-forgetting-curve-in-sales-training">What Is The Forgetting Curve In Sales Training?</a> — Ardent Learning. 84–90% lost within 90 days.</li>
+        <li id="fn12"><a href="https://www.mindtickle.com/blog/why-its-almost-impossible-to-get-sellers-to-remember-sales-training-and-use-it-the-right-way/">Why It's Almost Impossible to Get Sellers to Remember Sales Training</a> — Mindtickle. Gartner: 70% forgotten within one week.</li>
+        <li id="fn13"><a href="https://execvision.io/blog/beating-forgetting-curve/">The Forgetting Curve: Every Revenue Leader's Arch Nemesis</a> — ExecVision. 13% retained after 30 days.</li>
+        <li id="fn14"><a href="https://www.strivr.com/blog/substantial-edge-vr-sales-training-provides">The substantial edge VR sales training provides</a> — Strivr.</li>
+        <li id="fn15"><a href="https://asliinc.com/how-to-prove-your-sales-training-roi/">Stop Guessing: How To Prove Your Sales Training ROI</a> — ASLI. 24% higher profit margins with measured ROI.</li>
+        <li id="fn16"><a href="https://www.janek.com/blog/the-benefits-of-custom-sales-training-versus-generic-programs/">Benefits of Custom Sales Training Versus Generic Programs</a> — Janek Performance Group.</li>
+        <li id="fn17"><a href="https://theharrisconsultinggroup.com/why-customized-sales-training-outperforms-traditional-approaches/">Why Customized Sales Training Always Outperforms</a> — The Harris Consulting Group.</li>
+        <li id="fn18"><a href="https://files.eric.ed.gov/fulltext/ED532068.pdf">Measuring and Promoting Inter-rater Agreement of Teacher and Principal Performance Ratings</a> — ERIC (PDF).</li>
+        <li id="fn19"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0738399120304717">Development of an observational tool to assess health coaching behaviors</a> — ScienceDirect. ICC of 0.81.</li>
+        <li id="fn20"><a href="https://thesalescollective.com/sales-competency-approach-outperforms-one-size-fits-all-methodologies/">Why a Sales Competency Approach Outperforms One-Size-Fits-All</a> — The Sales Collective.</li>
+        <li id="fn21"><a href="https://challengerinc.com/coaching-in-sales/">The Critical Importance of Coaching in Sales</a> — Challenger. 67% lost within one day without reinforcement.</li>
+        <li id="fn22"><a href="https://www.rainsalestraining.com/blog/the-roi-of-effective-sales-training">The ROI of Effective Sales Training: Making the Business Case</a> — RAIN Group.</li>
+      </ol>
+    </div>
+
+    <div class="article-close">
+      <p>&copy; 2026 Risk Assurance Partners — RAP TrainingIQ</p>
+      <p style="margin-top:8px;">For more information or to schedule a demonstration, visit <a href="https://training-iq.netlify.app">training-iq.netlify.app</a></p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Reading progress bar
+window.addEventListener('scroll', function() {
+  var el = document.getElementById('readingProgress');
+  var scrollTop = window.scrollY;
+  var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  if (docHeight > 0) {
+    el.style.width = (scrollTop / docHeight * 100) + '%';
+  }
+});
+</script>
+</body>
+</html>
